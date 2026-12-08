@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="gl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vedruna Vigo Python 1 Bach</title>
+<meta name="claude:search" content="Curso interactivo de Python en galego para 1.º de Bacharelato con 5 módulos, 25 exercicios con axuda e solucións, exame aleatorio, nota final, diploma e informe de competencias. Parécese a un tutor de exercicios tipo test.">
+<style>
+:root{--bg:#edf2dc;--ink:#262b1d;--card:#373737;--lime:#b8d66f;--top:#a8c34a;--panel:#fff;--mut:#5b6446;--ok:#2e7d32;--ko:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2116;--ink:#e8ecd8;--panel:#2a2f20;--mut:#a9b48c;--ok:#7bd17f;--ko:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d2116;--ink:#e8ecd8;--panel:#2a2f20;--mut:#a9b48c;--ok:#7bd17f;--ko:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Helvetica,Arial,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:4px;background:var(--top);padding:8px 12px;border-bottom:3px solid var(--card)}
+nav a{color:#1d2116;text-decoration:none;padding:6px 12px;border-radius:4px;font-weight:700}
+nav a.on,nav a:hover{background:var(--card);color:var(--lime)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+h1,h2,h3{line-height:1.2}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.g{grid-template-columns:1fr}}
+.pn{background:var(--panel);border-top:5px solid var(--top);padding:18px;border-radius:0 0 6px 6px}
+.mc{display:block;background:var(--card);color:#eee;padding:14px;margin-bottom:10px;border-radius:6px;text-decoration:none}
+.mc b{color:var(--lime);display:block;font-size:17px}
+.bar{height:8px;background:#0002;border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--top)}
+button,.bt{background:var(--card);color:#fff;border:0;padding:9px 14px;border-radius:5px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;margin:3px 3px 3px 0}
+button:hover,.bt:hover{background:#4d4d4d}button:disabled{opacity:.5;cursor:default}
+button.sec{background:transparent;color:var(--ink);border:2px solid var(--card)}
+.op{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--top);margin:6px 0;font-weight:400;font-family:inherit}
+.op:hover{background:var(--top);color:#1d2116}
+pre{background:#1f1f1f;color:#d6f0a0;padding:10px;border-radius:5px;overflow-x:auto;margin:8px 0}
+code{background:#0001;padding:1px 4px;border-radius:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.tabs a{padding:6px 10px;border:2px solid var(--card);border-radius:5px;color:var(--ink);text-decoration:none;font-weight:700}
+.tabs a.on{background:var(--card);color:var(--lime)}
+.dots a{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--card);color:var(--ink);text-decoration:none;font-weight:700;margin:2px}
+.dots a.on{outline:3px solid var(--top)}.dots a.d1{background:var(--ok);color:#fff}.dots a.d5{background:#c9a227;color:#fff}.dots a.d0{background:var(--ko);color:#fff}
+.rule{background:#a8c34a33;border-left:5px solid var(--top);padding:8px 12px;margin:10px 0;border-radius:4px}
+.ok{color:var(--ok);font-weight:700}.ko{color:var(--ko);font-weight:700}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8883;padding:6px;text-align:left}
+input[type=text],input[type=email]{width:100%;padding:9px;margin:4px 0 10px;border:2px solid var(--top);border-radius:5px;font:inherit;background:var(--bg);color:var(--ink)}
+.dip{border:6px double var(--card);padding:30px;text-align:center;background:var(--panel)}
+.dip h1{font-size:34px}.dip .n{font-size:26px;color:var(--mut)}
+.tbl{overflow-x:auto}
+@media print{nav,.np{display:none}body{background:#fff;color:#000}.rep{page-break-before:always}}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;line-height:1.15;font-size:14px}.brand .lg{width:44px;height:44px;border-radius:50%;background:#3a3a38;color:var(--top);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px}.brand b{display:block;font-size:15px}
+body{overflow-x:hidden;background:#fff;color:#3a3a38}
+nav{background:#fff;border-bottom:1px solid #d9dcc8;padding:10px max(14px,calc(50% - 490px));align-items:center;gap:6px}
+nav a{color:#3a3a38;background:none!important;border-radius:0;border-bottom:4px solid transparent;padding:6px 10px;font-size:15px}
+nav a.on,nav a:hover{color:#3a3a38;border-bottom-color:var(--top)}
+.hero{background:#3a3a38;color:#fff;margin:-18px calc(50% - 50vw) 28px;padding:44px max(14px,calc(50% - 490px)) 48px}
+.hero .g{gap:28px;align-items:start}.hero .pn{background:transparent;border:0;color:#fff;padding:0}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:400;margin:6px 0 14px}.hero p{color:#e4e6d8}
+.eb{color:var(--lime);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.hero .bt{background:var(--top);color:#262b1d;padding:14px 22px;border-radius:6px}.hero .bt:hover{background:var(--lime)}
+.hero button.sec,.hero .bt.sec{color:#fff!important;border-color:#777!important;background:none!important}
+.hero .bar{background:#fff3}
+.mc{background:#464644;border:1px solid #5a6330;border-radius:22px;padding:16px 20px;color:#e4e6d8}.mc:first-child{background:var(--top);color:#262b1d}.mc:first-child b{color:#262b1d}.mc b{font-weight:400;font-size:20px;color:#fff}
+.pn{background:#f1f3e0;border:1px solid #d9dcc8;border-top:10px solid var(--top);border-radius:22px;padding:20px}
+main h1{font-weight:400}
+.op{border-radius:12px;background:#fff;color:#3a3a38;border-color:#c9d38f}
+button,.bt{background:#3a3a38;border-radius:8px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#1d2116;color:#e8ecd8}:root:not([data-theme=light]) nav{background:#1d2116;border-color:#444}:root:not([data-theme=light]) nav a{color:#e8ecd8}:root:not([data-theme=light]) .pn{background:#2a2f20;border-color:#444}:root:not([data-theme=light]) .op{background:#1d2116;color:#e8ecd8}:root:not([data-theme=light]) .tabs a{color:#e8ecd8}}
+</style></head><body>
+<nav id="nv"></nav><main id="app"></main>
+<script>
+const M=[
+{t:"Algoritmos e Python básico",c:"CE1",r:"Un algoritmo é un conxunto finito, preciso e ordenado de pasos que resolve un problema. Os arquivos Python gárdanse con extensión .py. input() le texto do usuario e print() amosa datos. Un # converte a liña en comentario e non se executa."},
+{t:"Operadores e precedencia",c:"CE2",r:"Operadores: + suma, - resta, * multiplicación, / división, // división enteira, % resto, ** potencia. Orde: 1) ( ), 2) **, 3) * / // %, 4) + -. Os de igual prioridade resólvense da esquerda á dereita."},
+{t:"Variables e tipos",c:"CE5",r:"Os nomes de variable non poden levar espazos nin comezar por un número; Python distingue maiúsculas de minúsculas. Tipos: int (sen decimais), float (con decimais), str (texto), bool (True/False). Usa nomes descritivos en minusculas_con_guións_baixos. Unha expresión como x + 1 só calcula: para gardar o resultado hai que asignalo (x = x + 1)."},
+{t:"Saída e entrada de datos",c:"CE6",r:"print(\"texto\", valor) separa cos elementos con coma. Con .format, cada {} énchese co argumento correspondente, en orde: \"{} ten {}\".format(nome, idade). input() devolve texto: para calcular usa int(input(...)) ou float(...). Cada ( debe ter o seu )."},
+{t:"Cadeas e condicións",c:"CE7",r:"if condición: (co dous puntos), elif e else. Comparadores: == igual, != distinto, < > <= >=. Un = asigna e un == compara. As cadeas distinguen maiúsculas: \"Hola\" != \"hola\". .strip() quita espazos nos extremos, .lower() pasa a minúsculas."}];
+const Q=[
+[["Conxunto de pasos secuenciais e ordenados que permiten acadar un obxectivo.","",["Manual","Instrucións paso a paso","Algoritmo"],2],
+["Cal NON é unha característica dos algoritmos?","",["Deben ser finitos","Deben ser precisos","Deben resolver o problema para o que foron formulados","Deben ser infinitos"],3],
+["Con que extensión gardamos os arquivos de Python?","",[".doc",".py","Só co nome",".python"],1],
+["Cal é o comando de Python que permite ao usuario escribir texto?","",["input( )","ask( )","write( )","print( )"],0],
+["Que amosa este código?","# print(\"Hola\")",["Nada, está comentado","Hola","Nada, hai un erro","\"Hola\""],0]],
+[["Cal é o símbolo de potencia en Python?","",["xx","**","^","^^"],1],
+["Resultado de 8 // 3","",["2","2.66","512","Syntax Error"],0],
+["Resultado de 7 % 2","",["1","3.5","14","Syntax Error"],0],
+["Resultado de 10 - 2 * (4 - 2)","",["6","16"],0],
+["Resultado de 6 / 2 * (1 + 2)","",["1","9"],1]],
+[["Que nome de variable está escrito de forma incorrecta?","",["numero1","perroGrande","9coches","nome_1"],2],
+["Cal destas variables é de punto flotante?","",["distance = 50 * 3","price = 13.5 * 3","area = 20 * 5"],1],
+["Cal destas variables é enteira?","",["A = 2.0","edad = 11","x = 3.01","name = \"o teu nome\""],1],
+["Que xera este código?","x = 10\nx + 1\nprint(x)",["x","10","11","\"x\""],1],
+["Segundo as normas de estilo, que variable garda o ano de nacemento?","",["ano","fna","Nacemento","ano_nacemento"],3]],
+[["Que print amosa 5 + 4 = 9 ?","",["print(\"5 + 4 =, 5 + 4\")","print(\"5 + 4 =\" 5 + 4)","print(\"5 + 4 =\", \"5 + 4\")","print(\"5 + 4 =\", 5 + 4)"],3],
+["Co código dado, que print amosa o salario?","hourly_rate = 15.50\nhours_worked = 40\nwages = hourly_rate * hours_worked",["print(\"Esta semana ganaches: $\", wages)","print(\"Esta semana ganaches: $\" wages)","print(\"Esta semana ganaches: $\" + wages)","print(\"Esta semana ganaches: $\", \"wages\")"],0],
+["Que imprime?","print(\"3 x 7 ={}\".format(3*7))",["3 x 7 =21","3 x 7 = 3 * 7","3 x 7 = 3 x 7","3 * 7 =21"],0],
+["Que sentenza garda un número que se pode usar nun cálculo?","",["number = int(input(\"Número: \"))","number = input(\"Número: \")","number = int(input(\"Número: \")","number = input(int(\"Número: \"))"],0],
+["Con name, fecha_nacimiento e edad, en que orde van no .format?","print(\"Ola {}, naciches o {} e tes {} anos\".format(___, ___, ___))",["edad, name, fecha_nacimiento","name, fecha_nacimiento, edad","fecha_nacimiento, edad, name"],1]],
+[["Cal é a forma correcta de declarar un if?","",["if a<18;","if a<18 {","if a<18:","if a<18"],2],
+["Se o usuario escribe \" ARBUSTOS\", que valor garda password despois da liña 2?","password = input(\"Contrasinal\")\npassword = password.strip()\npassword = password.lower()",["\"ARBUSTOS\"","\"arbustos\"","\" arbustos\"","\" Arbustos\""],0],
+["Resultado de \"Hola\" == \"hola\"","",["Verdadeiro","Falso"],1],
+["Que condición dá Falso se age vale 16?","",["if age < 20:","if age <= 12:","if age > 3:","if age >= 15:"],1],
+["Que se amosa en consola?","x = 2\ny = 3\nz = 10\nv = 5\nif x+y > z-v:\n    print(\"Uno\")\nelif x+y == z-v:\n    print(\"Dos\")\nelif x+y < z-v:\n    print(\"Tres\")\nelse:\n    print(\"Cuatro\")",["Uno","Dos","Tres","Cuatro"],1]]];
+const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S;try{S=JSON.parse(localStorage.getItem("vvp1"))}catch(e){}
+S=S||{u:null,ex:{},exams:[]};S.ex=S.ex||{};S.exams=S.exams||[];
+const save=()=>{try{localStorage.setItem("vvp1",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const done=(m,i)=>S.ex[m+"-"+i]&&S.ex[m+"-"+i].p!==undefined;
+const pt=(m,i)=>done(m,i)?S.ex[m+"-"+i].p:0;
+const modPts=m=>Q[m].reduce((a,_,i)=>a+pt(m,i),0);
+const nDone=()=>M.reduce((a,_,m)=>a+Q[m].filter((_,i)=>done(m,i)).length,0);
+const totPts=()=>M.reduce((a,_,m)=>a+modPts(m),0);
+const best=()=>S.exams.length?Math.max(...S.exams):null;
+const ex10=()=>totPts()/25*10;
+const fin=()=>best()===null?ex10():.7*ex10()+.3*best();
+const f1=n=>(Math.round(n*10)/10).toString().replace(".",",");
+function pend(m0,i0){for(let d=1;d<=25;d++){const n=((m0*5+i0+d)%25+25)%25,m=Math.floor(n/5),i=n%5;if(!done(m,i))return[m,i]}return null}
+function first(){return pend(4,4)||[0,0]}
+const lvl=p=>p>=90?"Excelente":p>=75?"Notable":p>=60?"Ben":p>=50?"Suficiente":"En progreso";
+const BR=`<div class="brand"><div class="lg">V</div><div><b>VEDRUNA EDUCACIÓN</b>María Inmaculada Vigo</div></div>`;
+function nav(r){const L=[["ini","Inicio"],["mod-1-1","Módulos"],["teo","Teoría"],["pun","Puntuación"],["exa","Exame"],["dip","Diploma"]];
+$("nv").innerHTML=BR+L.map(([k,t])=>`<a href="#${k}" class="${(k==r||(k.startsWith("mod")&&r.startsWith("mod")))?"on":""}">${t}</a>`).join("")}
+function reg(){$("nv").innerHTML="";$("app").innerHTML=`<div class="pn"><h1>Vedruna Vigo Python 1 Bach</h1><p>Escribe os teus datos para comezar. Gárdanse só neste navegador.</p><label>Nome e apelidos<input type="text" id="rn"></label><label>Correo electrónico<input type="email" id="re"></label><p id="rm" class="ko"></p><button onclick="doReg()">Comezar</button></div>`}
+function doReg(){const n=$("rn").value.trim(),e=$("re").value.trim();if(!n||!/^\S+@\S+\.\S+$/.test(e)){$("rm").textContent="Escribe o nome completo e un correo válido.";return}S.u={n,e};save();location.hash="ini";render()}
+function render(){if(!S.u)return reg();const r=location.hash.slice(1)||"ini";nav(r);const a=$("app");window.scrollTo(0,0);
+if(r=="ini")a.innerHTML=ini();else if(r=="teo")a.innerHTML=teo();else if(r=="pun")a.innerHTML=pun();else if(r=="exa")a.innerHTML=exa();else if(r=="dip")a.innerHTML=dip();
+else if(/^mod-\d-\d$/.test(r)){const[,m,i]=r.split("-").map(Number);if(m>=1&&m<=5&&i>=1&&i<=5)a.innerHTML=exv(m-1,i-1);else location.hash="ini"}else location.hash="ini"}
+function ini(){const d=nDone(),[fm,fi]=first();return`<div class="hero"><div class="g"><div class="pn"><div class="eb">Python · 1.º Bacharelato</div><h1>Ola, ${h(S.u.n.split(" ")[0])}</h1><p>Levas ${d} de 25 exercicios. Podes facelos en calquera orde.</p><div class="bar"><i style="width:${d*4}%"></i></div><p><a class="bt" href="#mod-${fm+1}-${fi+1}">${d?"Continuar":"Comezar"} →</a><a class="bt sec" style="color:var(--ink);background:none;border:2px solid var(--card)" href="#pun">Ver como se puntúa</a></p><button class="sec" id="rs" onclick="rst()">Reiniciar progreso</button></div><div>${M.map((x,m)=>{const p=pend(m,-1)&&Q[m].findIndex((_,i)=>!done(m,i));const k=p<0?0:p;return`<a class="mc" href="#mod-${m+1}-${k+1}"><b>${m+1}. ${x.t}</b>${Q[m].filter((_,i)=>done(m,i)).length}/5 · ${f1(modPts(m))} puntos<div class="bar"><i style="width:${Q[m].filter((_,i)=>done(m,i)).length*20}%"></i></div></a>`}).join("")}</div></div></div>`}
+let rc=0;function rst(){const b=$("rs");if(!rc){rc=1;b.textContent="Preme outra vez para confirmar";setTimeout(()=>{rc=0;if($("rs"))$("rs").textContent="Reiniciar progreso"},4000);return}rc=0;S.ex={};S.exams=[];save();render()}
+function exv(m,i){const q=Q[m][i],k=m+"-"+i,s=S.ex[k]||{l:0},fin_=s.p!==undefined;
+const tabs=M.map((_,j)=>`<a href="#mod-${j+1}-1" class="${j==m?"on":""}">Módulo ${j+1}</a>`).join("");
+const dots=Q[m].map((_,j)=>`<a href="#mod-${m+1}-${j+1}" class="${j==i?"on":""} ${done(m,j)?"d"+(pt(m,j)==1?1:pt(m,j)?5:0):""}">${j+1}</a>`).join("");
+let fb="";if(fin_){fb=s.p==1?`<p class="ok">Correcto: 1 punto.</p>`:s.p==.5?`<p class="ok">Correcto coa axuda: 0,5 puntos.</p>`:`<p class="ko">A solución é: ${h(q[2][q[3]])}. Suma 0 puntos.</p>`}
+else if(s.w)fb=`<p class="ko">Non é correcto. Le a regra e téntao outra vez: se acertas, vale 0,5.</p>`;
+const nx=pend(m,i),pr=i>0?`#mod-${m+1}-${i}`:m>0?`#mod-${m}-5`:null,sg=i<4?`#mod-${m+1}-${i+2}`:m<4?`#mod-${m+2}-1`:null;
+return`<div class="tabs">${tabs}</div><div class="pn"><div class="dots">${dots}</div><h2>${M[m].t}</h2><h3>${h(q[0])}</h3>${q[1]?`<pre>${h(q[1])}</pre>`:""}${q[2].map((t,j)=>`<button class="op" ${fin_?"disabled":""} onclick="ans(${m},${i},${j})">${h(t)}</button>`).join("")}${fb}${s.l==1||fin_?`<div class="rule"><b>Regra do módulo.</b> ${h(M[m].r)}</div>`:`<button class="sec" onclick="help(${m},${i})">Pedir axuda</button>`}<p>${pr?`<a class="bt sec" style="color:var(--ink);background:none;border:2px solid var(--card)" href="${pr}">← Anterior</a>`:""}${sg?`<a class="bt" href="${sg}">Exercicio seguinte →</a>`:""}${nx?`<a class="bt" href="#mod-${nx[0]+1}-${nx[1]+1}">Ir ao seguinte pendente →</a>`:""}</p></div>`}
+function help(m,i){const k=m+"-"+i,s=S.ex[k]||(S.ex[k]={l:0});if(s.p===undefined)s.l=1;save();render()}
+function ans(m,i,j){const k=m+"-"+i,s=S.ex[k]||(S.ex[k]={l:0});if(s.p!==undefined)return;const ok=Q[m][i][3]==j;
+if(s.l==0){if(ok)s.p=1;else{s.l=1;s.w=1}}else s.p=ok?.5:0;save();render()}
+function teo(){return`<h1>Teoría</h1>${M.map((x,m)=>`<div class="pn" style="margin-bottom:12px"><h3>${m+1}. ${x.t}</h3><p>${h(x.r)}</p></div>`).join("")}`}
+function pun(){return`<h1>Puntuación</h1><div class="pn"><p><b>1 punto</b> se acertas á primeira sen axuda. Se fallas ou pides axuda, ábrese a regra do módulo e o exercicio vale <b>0,5</b>. Se fallas outra vez, móstrase a solución e suma <b>0</b>.</p><p><b>Exame:</b> 10 preguntas aleatorias, 2 por módulo, sen axuda. Desbloquéase ao completar os 25 exercicios, apróbase cun 5 e pódese repetir.</p><p><b>Nota final:</b> 70 % exercicios e 30 % mellor exame.</p><div class="tbl"><table><tr><th>Módulo</th><th>Puntos</th></tr>${M.map((x,m)=>`<tr><td>${m+1}. ${x.t}</td><td>${f1(modPts(m))} / 5</td></tr>`).join("")}<tr><td><b>Total</b></td><td><b>${f1(totPts())} / 25</b></td></tr></table></div><p>Nota actual: <b>${f1(fin())}</b> / 10</p></div>`}
+let X=null;
+function exa(){if(nDone()<25)return`<h1>Exame</h1><div class="pn"><p>Completa os 25 exercicios para desbloquear o exame. Levas ${nDone()}.</p><a class="bt" href="#mod-${first()[0]+1}-${first()[1]+1}">Ir ao seguinte pendente →</a></div>`;
+if(!X)return`<h1>Exame</h1><div class="pn"><p>10 preguntas, 2 por módulo, sen axuda. Para aprobar necesitas un 5.</p><p>Intentos: ${S.exams.length?S.exams.map(f1).join(" · "):"ningún"}</p><button onclick="stx()">Comezar o exame →</button></div>`;
+if(X.r!==undefined)return`<h1>Exame</h1><div class="pn"><h2 class="${X.r>=5?"ok":"ko"}">${f1(X.r)} / 10 — ${X.r>=5?"Aprobado":"Non aprobado"}</h2><p>${X.r>=5?"Xa podes sacar o diploma.":"Podes repetilo cando queiras."}</p><button onclick="X=null;render()">Volver</button> <a class="bt" href="#dip">Diploma →</a></div>`;
+return`<h1>Exame</h1>${X.q.map(([m,i],n)=>{const q=Q[m][i];return`<div class="pn" style="margin-bottom:10px"><b>${n+1}. ${h(q[0])}</b>${q[1]?`<pre>${h(q[1])}</pre>`:""}${q[2].map((t,j)=>`<label style="display:block;margin:4px 0"><input type="radio" name="q${n}" value="${j}" onchange="X.a[${n}]=${j}"> ${h(t)}</label>`).join("")}</div>`}).join("")}<button onclick="endx()">Entregar o exame →</button>`}
+function stx(){X={q:[],a:[]};M.forEach((_,m)=>{const ix=[0,1,2,3,4].sort(()=>Math.random()-.5).slice(0,2);ix.forEach(i=>X.q.push([m,i]))});X.q.sort(()=>Math.random()-.5);render()}
+function endx(){let c=0;X.q.forEach(([m,i],n)=>{if(X.a[n]===Q[m][i][3])c++});X.r=c;S.exams.push(c);save();render()}
+function dip(){const b=best();const ok=b!==null&&b>=5,d=new Date().toLocaleDateString("gl-ES");
+const rows=M.map((x,m)=>{const p=modPts(m)/5*100;return`<tr><td>${x.c}</td><td>${x.t}</td><td>${f1(modPts(m))} / 5</td><td>${Math.round(p)} % · ${lvl(p)}</td></tr>`}).join("");
+const c9=nDone()/25*100;let ay=0,sa=0,no=0;M.forEach((_,m)=>Q[m].forEach((_,i)=>{if(done(m,i)){const p=pt(m,i);p==1?sa++:p==.5?ay++:no++}}));
+if(!ok)return`<h1>Diploma</h1><div class="pn"><p>O diploma desbloquéase ao aprobar o exame cun 5 ou máis. ${b===null?"Aínda non fixeches o exame.":"A túa mellor nota é "+f1(b)+"."}</p><a class="bt" href="#exa">Ir ao exame →</a></div>`;
+return`<div class="dip"><h1>Diploma</h1><p>Vedruna Vigo · Python 1.º Bacharelato</p><p class="n">${h(S.u.n)}</p><p>Nota final: <b>${f1(fin())} / 10</b></p><p>${d}</p></div>
+<div class="rep pn" style="margin-top:14px"><h2>Informe de competencias</h2><p>${h(S.u.n)} · ${h(S.u.e)} · ${d}</p><div class="tbl"><table><tr><th>Comp.</th><th>Módulo</th><th>Puntos</th><th>Logro</th></tr>${rows}<tr><td>CE9</td><td>Exercicios completados</td><td>${nDone()} / 25</td><td>${Math.round(c9)} % · ${lvl(c9)}</td></tr></table></div><p>Con axuda: ${ay} · Sen axuda: ${sa} · Non resoltos: ${no} · Intentos do exame: ${S.exams.map(f1).join(", ")}</p><p style="font-size:13px;color:var(--mut)">As competencias están asignadas de forma orientativa e hai que contrastalas coa programación do centro.</p></div>
+<p class="np"><button onclick="mail()">Enviar ao meu correo</button> Para imprimir ou gardar en PDF, usa Exportar → PDF no menú do artefacto.</p>`}
+function mail(){const t=`Ola ${S.u.n},\n\nNota final de Python 1.º Bach: ${f1(fin())} / 10.\nExercicios: ${f1(totPts())} / 25. Mellor exame: ${f1(best())} / 10.\nAdxunta o diploma en PDF.`;location.href="mailto:"+encodeURIComponent(S.u.e)+"?subject="+encodeURIComponent("Informe Python 1 Bach")+"&body="+encodeURIComponent(t)}
+addEventListener("hashchange",render);render();
+</script></body></html>
