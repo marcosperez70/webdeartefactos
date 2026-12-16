@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -106,4 +106,2446 @@
           Competencia Digital · <span class="text-vedruna-lime">Recorrido Completo</span>
         </h1>
         <p class="text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto">
-          Realizarás obligatoriamente <strong>todas las modalidades</strong> en orden (6 herramientas + Solo Test + Solo Ordenación) finalizando con el <strong>Examen Final
+          Realizarás obligatoriamente <strong>todas las modalidades</strong> en orden (6 herramientas + Solo Test + Solo Ordenación) finalizando con el <strong>Examen Final Completo DigComp</strong>. La nota final será la <strong>media de las 9 pruebas</strong>.
+        </p>
+      </div>
+    </div>
+
+    <main class="flex-1 flex flex-col items-center justify-start px-4 sm:px-6 py-8 sm:py-10 gap-6">
+
+      <!-- TARJETA DE RECUPERACIÓN AUTOMÁTICA DE SESIÓN EN CURSO -->
+      <div id="resume-session-card" class="hidden w-full max-w-3xl rounded-2xl bg-vedruna-charcoal text-white border-2 border-vedruna-lime p-6 sm:p-7 shadow-xl space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-vedruna-lime text-vedruna-ink">
+              💾 Sesión autoguardada detectada
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold pt-1">
+              ¿Deseas retomar tu examen por donde ibas?
+            </h2>
+            <p class="text-xs sm:text-sm text-neutral-300">
+              Se ha recuperado automáticamente tu progreso exacto (pruebas anteriores, respuestas marcadas y tiempo restante).
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-vedruna-dark/90 border border-neutral-700 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <div class="text-neutral-400 uppercase font-bold text-[10px]">Alumno/a</div>
+            <div id="resume-student-name" class="font-extrabold text-sm text-white mt-0.5"></div>
+            <div id="resume-student-email" class="font-mono-code text-[11px] text-vedruna-lime truncate"></div>
+          </div>
+          <div>
+            <div class="text-neutral-400 uppercase font-bold text-[10px]">Punto exacto guardado</div>
+            <div id="resume-stage-info" class="font-bold text-white mt-0.5"></div>
+            <div id="resume-question-info" class="font-mono-code text-[11px] text-neutral-300"></div>
+          </div>
+          <div>
+            <div class="text-neutral-400 uppercase font-bold text-[10px]">Estado acumulado</div>
+            <div id="resume-completed-info" class="font-bold text-vedruna-lime mt-0.5"></div>
+            <div id="resume-time-info" class="font-mono-code text-[11px] text-neutral-300"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            type="button"
+            onclick="discardSavedSessionPrompt()"
+            class="px-4 py-2.5 rounded-xl border border-neutral-600 hover:bg-neutral-700 text-neutral-200 text-xs sm:text-sm font-bold transition"
+          >
+            🗑️ Descartar y empezar de cero
+          </button>
+
+          <button
+            type="button"
+            onclick="resumeSavedSession()"
+            class="flex-1 sm:flex-none bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink font-extrabold text-sm sm:text-base px-6 py-3 rounded-xl transition shadow-md"
+          >
+            Retomar sesión en Pantalla Completa →
+          </button>
+        </div>
+      </div>
+
+      <!-- FORMULARIO DE NUEVA SESIÓN -->
+      <div class="vedruna-card w-full max-w-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-vedruna-border pb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-vedruna-ink">Identificación del alumno/a</h2>
+            <p class="text-xs text-neutral-500 mt-0.5">Completa tus datos oficiales para comenzar la sesión completa.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-700 border border-vedruna-border">
+              💾 Autoguardado activo
+            </span>
+            <span id="sheets-status-pill" class="text-[11px] font-bold px-3 py-1 rounded-full"></span>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleStartSession(event)" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+                Nombre y apellidos *
+              </label>
+              <input
+                id="student-name"
+                type="text"
+                autocomplete="name"
+                placeholder="Ej.: Lucía Rodríguez Pérez"
+                oninput="clearFieldError('name')"
+                class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vedruna-lime focus:border-vedruna-lime transition"
+              />
+              <p id="error-name" class="hidden text-xs font-semibold text-red-600 mt-1.5"></p>
+            </div>
+
+            <div>
+              <label for="student-email" class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
+                Correo institucional (@a.vedrunavigo.es) *
+              </label>
+              <input
+                id="student-email"
+                type="email"
+                autocomplete="email"
+                placeholder="nombre.apellido@a.vedrunavigo.es"
+                oninput="clearFieldError('email')"
+                class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm font-mono-code bg-white focus:outline-none focus:ring-2 focus:ring-vedruna-lime focus:border-vedruna-lime transition"
+              />
+              <p id="error-email" class="hidden text-xs font-semibold text-red-600 mt-1.5"></p>
+            </div>
+          </div>
+
+          <!-- Esquema visual de las 9 opciones obligatorias -->
+          <div class="bg-vedruna-bg rounded-xl p-4 sm:p-5 border border-vedruna-border space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-vedruna-ink">
+                Orden obligatorio de las 9 pruebas (Media sobre 10)
+              </span>
+              <span id="login-total-time-badge" class="font-mono-code text-xs font-bold text-vedruna-olive bg-vedruna-lime/20 px-2.5 py-1 rounded-lg"></span>
+            </div>
+            <div id="login-stages-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
+          <!-- Aviso de pantalla completa y autoguardado -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+            <span class="text-lg leading-none mt-0.5">⚠️</span>
+            <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+              <strong>Importante:</strong> Toda la evaluación se realiza en <strong>una única sesión en pantalla completa</strong>. Tu progreso se guarda automáticamente en cada pregunta por si se cierra o recarga la pestaña por error. Los cambios de pestaña o salidas de pantalla completa quedarán registrados. Se aprueba con una <strong>media final igual o superior a 7,00 (70%)</strong>.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2"
+          >
+            <span>Comenzar Prueba 1 de 9 en Pantalla Completa →</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="py-4 text-center text-xs text-neutral-500">
+      Fundación Vedruna Educación · María Inmaculada Vigo · Marco Europeo DigComp
+    </footer>
+  </section>
+
+  <!-- ========================================================================
+       PANTALLA 2: REALIZACIÓN DE CADA PRUEBA (100vh)
+       ======================================================================== -->
+  <section id="screen-exam" class="hidden h-screen flex flex-col overflow-hidden bg-vedruna-bg">
+    <header class="bg-vedruna-charcoal text-white shrink-0 border-b border-neutral-700 z-20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-vedruna-dark border border-neutral-600 flex items-center justify-center shrink-0">
+            <span class="text-vedruna-lime font-extrabold text-base">V</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="exam-header-student" class="font-bold text-xs sm:text-sm truncate"></span>
+              <span class="hidden md:inline text-neutral-400 text-xs">·</span>
+              <span id="exam-header-email" class="hidden md:inline font-mono-code text-xs text-neutral-300 truncate"></span>
+              <span id="autosave-indicator" class="hidden lg:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-vedruna-dark text-vedruna-lime border border-neutral-700">
+                💾 Autoguardado
+              </span>
+            </div>
+            <div id="exam-header-title" class="text-[11px] sm:text-xs text-vedruna-lime font-semibold truncate"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <div title="Cambios de pestaña o salidas de pantalla completa registradas" class="px-2.5 py-1.5 rounded-lg bg-vedruna-charcoalLight border border-neutral-600 text-[11px] sm:text-xs font-semibold text-neutral-200 flex items-center gap-1.5">
+            <span>👁️</span>
+            <span class="hidden sm:inline">Salidas:</span>
+            <span id="exam-exits-count" class="font-mono-code font-bold text-white">0</span>
+          </div>
+
+          <div id="exam-timer-box" class="px-3.5 py-1.5 rounded-xl bg-vedruna-dark border border-neutral-600 font-mono-code font-bold text-lg sm:text-2xl tracking-wider text-vedruna-lime">
+            00:00
+          </div>
+
+          <button id="btn-header-submit" onclick="openSubmitConfirmModal()" class="bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl transition shrink-0">
+            Finalizar prueba
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progreso de las 9 fases de la sesión -->
+      <div class="bg-vedruna-dark border-t border-neutral-700 px-3 sm:px-6 py-2">
+        <div id="stages-stepper" class="max-w-7xl mx-auto flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+      </div>
+
+      <!-- Banner si sale de pantalla completa -->
+      <div id="fullscreen-warning-banner" class="hidden bg-amber-400 text-vedruna-ink px-4 py-2 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-center gap-3 border-t border-amber-500">
+        <span>⚠️ No estás en modo pantalla completa. Pulsa el botón para continuar correctamente.</span>
+        <button onclick="requestExamFullscreen()" class="px-3 py-1 rounded-lg bg-vedruna-dark text-white text-xs font-bold hover:bg-black transition">
+          Volver a pantalla completa
+        </button>
+      </div>
+    </header>
+
+    <!-- Cuerpo principal responsive en 2 columnas -->
+    <div class="flex-1 overflow-y-auto">
+      <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+          <div class="vedruna-card p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-vedruna-dark text-white font-mono-code text-xs font-bold">
+                  Pregunta 1 / 10
+                </span>
+                <span id="q-comp-badge" class="px-3 py-1 rounded-lg bg-vedruna-lime/20 text-vedruna-olive text-xs font-bold">
+                  CD2
+                </span>
+                <span id="q-type-badge" class="px-2.5 py-1 rounded-lg bg-neutral-100 border border-vedruna-border text-neutral-600 text-xs font-semibold">
+                  Opción múltiple
+                </span>
+              </div>
+              <span id="q-flag-indicator" class="hidden text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg">
+                🚩 Marcada para revisar
+              </span>
+            </div>
+
+            <div id="q-body-container" class="space-y-4"></div>
+
+            <div class="pt-4 border-t border-vedruna-border flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-prev" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-sm font-bold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                ← Anterior
+              </button>
+
+              <button id="btn-flag" onclick="toggleFlagCurrent()" class="px-4 py-2.5 rounded-xl border text-sm font-bold transition">
+                🚩 Marcar para revisar
+              </button>
+
+              <button id="btn-next" onclick="goNextQuestion()" class="px-5 py-2.5 rounded-xl bg-vedruna-dark hover:bg-black text-white text-sm font-bold transition">
+                Siguiente →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel lateral derecho -->
+        <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+          <div class="vedruna-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="sidebar-stage-title" class="text-xs font-extrabold text-vedruna-ink uppercase tracking-wider">Mapa de la prueba</h3>
+              <span id="sidebar-answered-label" class="font-mono-code text-xs font-bold text-vedruna-olive">
+                0 / 10
+              </span>
+            </div>
+
+            <div class="w-full h-2.5 bg-neutral-200 rounded-full overflow-hidden">
+              <div id="sidebar-progress-bar" class="h-full bg-vedruna-lime rounded-full transition-all duration-200" style="width: 0%;"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-vedruna-bg rounded-xl p-2 border border-vedruna-border">
+                <div id="stat-answered" class="font-mono-code text-base font-extrabold text-vedruna-olive">0</div>
+                <div class="text-[10px] font-semibold text-neutral-500">Respondidas</div>
+              </div>
+              <div class="bg-vedruna-bg rounded-xl p-2 border border-vedruna-border">
+                <div id="stat-unanswered" class="font-mono-code text-base font-extrabold text-neutral-700">0</div>
+                <div class="text-[10px] font-semibold text-neutral-500">Pendientes</div>
+              </div>
+              <div class="bg-vedruna-bg rounded-xl p-2 border border-vedruna-border">
+                <div id="stat-flagged" class="font-mono-code text-base font-extrabold text-amber-600">0</div>
+                <div class="text-[10px] font-semibold text-neutral-500">Revisar</div>
+              </div>
+            </div>
+
+            <div id="question-nav-grid" class="grid grid-cols-5 gap-2 pt-1"></div>
+
+            <div class="pt-3 border-t border-vedruna-border grid grid-cols-2 gap-y-1.5 text-[11px] text-neutral-600">
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-vedruna-dark inline-block"></span> Actual</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-vedruna-lime inline-block"></span> Respondida</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Revisar</div>
+              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-neutral-200 border border-neutral-300 inline-block"></span> Pendiente</div>
+            </div>
+          </div>
+
+          <!-- Resumen acumulado de pruebas ya completadas -->
+          <div class="vedruna-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-vedruna-ink">Progreso (9 pruebas)</span>
+              <span id="sidebar-media-parcial" class="font-mono-code text-xs font-bold text-vedruna-olive">Media: —</span>
+            </div>
+            <div id="sidebar-completed-stages" class="space-y-1.5 text-xs"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PANTALLA INTERMEDIA: TRANSICIÓN ENTRE LAS 9 OPCIONES
+       ======================================================================== -->
+  <section id="screen-transition" class="hidden min-h-screen flex flex-col bg-vedruna-bg">
+    <header class="bg-vedruna-charcoal text-white border-b border-neutral-700">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-vedruna-dark border border-neutral-600 flex items-center justify-center">
+            <span class="text-vedruna-lime font-extrabold text-base">V</span>
+          </div>
+          <div>
+            <div id="trans-student-name" class="text-sm font-bold"></div>
+            <div id="trans-progress-subtitle" class="text-xs text-vedruna-lime font-semibold"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-vedruna-dark text-vedruna-lime border border-neutral-700">
+            💾 Progreso autoguardado
+          </span>
+          <div class="font-mono-code text-xs text-neutral-300">
+            Salidas: <strong id="trans-exits-count" class="text-white">0</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-8">
+      <div class="vedruna-card w-full max-w-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-vedruna-border pb-4">
+          <div>
+            <span id="trans-badge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-vedruna-lime/25 text-vedruna-olive mb-2">
+              ✓ Prueba completada
+            </span>
+            <h2 id="trans-completed-title" class="text-2xl font-extrabold text-vedruna-ink"></h2>
+            <p id="trans-completed-meta" class="text-xs text-neutral-500 mt-0.5"></p>
+          </div>
+          <div class="bg-vedruna-bg border border-vedruna-border rounded-2xl px-5 py-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-neutral-500">Nota del bloque</div>
+            <div id="trans-stage-grade" class="font-mono-code text-3xl font-extrabold text-vedruna-ink">0.00</div>
+            <div class="text-[11px] text-neutral-500">sobre 10</div>
+          </div>
+        </div>
+
+        <!-- Tabla rápida de notas acumuladas hasta ahora -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-neutral-600">
+            <span>Calificaciones acumuladas en la sesión</span>
+            <span id="trans-running-avg" class="font-mono-code text-vedruna-olive"></span>
+          </div>
+          <div id="trans-stages-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <!-- Caja siguiente paso -->
+        <div id="trans-next-box" class="rounded-xl p-4 bg-vedruna-charcoal text-white space-y-1.5">
+          <div id="trans-next-kicker" class="text-[11px] font-bold uppercase tracking-wider text-vedruna-lime"></div>
+          <div id="trans-next-title" class="text-base sm:text-lg font-extrabold"></div>
+          <p id="trans-next-desc" class="text-xs text-neutral-300"></p>
+        </div>
+
+        <button
+          id="btn-continue-next-stage"
+          onclick="startNextStage()"
+          class="w-full bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl transition shadow-sm"
+        >
+          Continuar a la siguiente prueba →
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       PANTALLA 3: INFORME FINAL GLOBAL, MEDIA DE LAS 9 Y GOOGLE SHEETS
+       ======================================================================== -->
+  <section id="screen-result" class="hidden min-h-screen flex flex-col bg-vedruna-bg">
+    <header class="bg-white border-b border-vedruna-border">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-vedruna-charcoal flex items-center justify-center shrink-0">
+            <span class="text-vedruna-lime font-extrabold text-lg leading-none">V</span>
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs sm:text-sm font-extrabold uppercase text-vedruna-ink">VEDRUNA EDUCACIÓN</div>
+            <div class="text-[11px] text-neutral-500">María Inmaculada Vigo · Calificación Final de Competencia Digital</div>
+          </div>
+        </div>
+        <button onclick="resetToLogin()" class="px-4 py-2 rounded-xl bg-vedruna-dark hover:bg-black text-white text-xs sm:text-sm font-bold transition">
+          Nueva sesión
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <!-- Tarjeta resumen de nota media global -->
+      <div class="vedruna-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-vedruna-olive">
+              RECORRIDO COMPLETO DIGCOMP (LAS 9 MODALIDADES + EXAMEN FINAL)
+            </div>
+            <h2 id="res-student-name" class="text-2xl sm:text-3xl font-extrabold text-vedruna-ink"></h2>
+            <p id="res-student-email" class="font-mono-code text-xs sm:text-sm text-neutral-500"></p>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span id="res-status-badge" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
+            </div>
+          </div>
+
+          <!-- Nota Media Global sobre 10 -->
+          <div id="res-grade-box" class="rounded-2xl px-7 py-5 text-center shrink-0 border">
+            <div class="text-xs font-bold uppercase tracking-wider opacity-75">Nota Media Final</div>
+            <div id="res-grade-value" class="font-mono-code text-5xl font-extrabold leading-tight mt-1">0.00</div>
+            <div class="text-xs font-semibold opacity-75">media de las 9 pruebas (sobre 10)</div>
+          </div>
+        </div>
+
+        <!-- 4 indicadores globales -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-vedruna-bg rounded-xl p-4 border border-vedruna-border">
+            <div class="text-[11px] font-bold uppercase text-neutral-500">Aciertos totales</div>
+            <div id="res-hits" class="font-mono-code text-xl font-extrabold text-vedruna-ink mt-1">0 / 125</div>
+          </div>
+          <div class="bg-vedruna-bg rounded-xl p-4 border border-vedruna-border">
+            <div class="text-[11px] font-bold uppercase text-neutral-500">Media porcentual</div>
+            <div id="res-pct" class="font-mono-code text-xl font-extrabold text-vedruna-ink mt-1">0%</div>
+          </div>
+          <div class="bg-vedruna-bg rounded-xl p-4 border border-vedruna-border">
+            <div class="text-[11px] font-bold uppercase text-neutral-500">Tiempo total sesión</div>
+            <div id="res-time" class="font-mono-code text-xl font-extrabold text-vedruna-ink mt-1">00:00</div>
+          </div>
+          <div class="bg-vedruna-bg rounded-xl p-4 border border-vedruna-border">
+            <div class="text-[11px] font-bold uppercase text-neutral-500">Salidas de pantalla</div>
+            <div id="res-exits" class="font-mono-code text-xl font-extrabold text-vedruna-ink mt-1">0</div>
+          </div>
+        </div>
+
+        <!-- Estado de envío a Google Sheets -->
+        <div id="sheets-send-box" class="rounded-xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span id="sheets-send-icon" class="text-xl leading-none mt-0.5">⏳</span>
+            <div>
+              <div id="sheets-send-title" class="text-sm font-extrabold">Enviando nota media a Google Sheets...</div>
+              <div id="sheets-send-desc" class="text-xs opacity-85 mt-0.5">Espera un momento mientras se guarda tu calificación.</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button onclick="sendLastResultToSheets()" class="px-3.5 py-2 rounded-lg bg-vedruna-dark hover:bg-black text-white text-xs font-bold transition">
+              ↻ Reintentar envío
+            </button>
+          </div>
+        </div>
+
+        <!-- Descargas -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button onclick="downloadCurrentResultCSV()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-100 border border-neutral-300 text-vedruna-ink text-xs sm:text-sm font-bold transition">
+            ⬇ Descargar justificante CSV
+          </button>
+          <button onclick="downloadDiplomaHTML()" class="px-4 py-2.5 rounded-xl bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink text-xs sm:text-sm font-extrabold transition shadow-xs">
+            🎓 Descargar Diploma / Boletín (.html)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla de calificaciones de las 9 pruebas -->
+      <div class="vedruna-card p-6 sm:p-7 space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-vedruna-ink">Desglose de las 9 pruebas (Cálculo de la Nota Media)</h3>
+          <p class="text-xs text-neutral-500">La nota final es la media aritmética de las 9 modalidades realizadas en la sesión, terminando con el Examen Final.</p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-vedruna-border">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-vedruna-charcoal text-white">
+              <tr>
+                <th class="px-4 py-2.5">Fase / Modalidad</th>
+                <th class="px-4 py-2.5 text-center">Aciertos</th>
+                <th class="px-4 py-2.5 text-center">Porcentaje</th>
+                <th class="px-4 py-2.5 text-center">Tiempo</th>
+                <th class="px-4 py-2.5 text-right">Nota (0-10)</th>
+              </tr>
+            </thead>
+            <tbody id="res-stages-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Desglose global por Competencias DigComp -->
+      <div class="vedruna-card p-6 sm:p-7 space-y-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-vedruna-ink">Desglose Global por Competencias DigComp</h3>
+          <p class="text-xs text-neutral-500">Acumulado de las 125 cuestiones realizadas a lo largo de las 9 pruebas.</p>
+        </div>
+        <div id="result-digcomp-bars" class="space-y-3.5"></div>
+      </div>
+
+      <!-- Revisión desplegable de toda la sesión -->
+      <details id="result-review-details" class="hidden vedruna-card overflow-hidden">
+        <summary class="px-6 py-4 font-extrabold text-sm sm:text-base text-vedruna-ink cursor-pointer select-none hover:bg-neutral-50 transition flex items-center justify-between">
+          <span>📋 Ver revisión completa de las 9 pruebas</span>
+          <span class="text-xs font-semibold text-vedruna-olive">Pulsa para desplegar</span>
+        </summary>
+        <div id="result-review-list" class="p-5 sm:p-6 pt-2 space-y-4 border-t border-vedruna-border bg-vedruna-bg/40"></div>
+      </details>
+
+      <div id="result-review-hidden-msg" class="hidden bg-white rounded-2xl p-5 border border-vedruna-border text-center text-sm text-neutral-600">
+        🔒 La revisión detallada de respuestas está desactivada por el profesorado. Tu nota media ha quedado registrada.
+      </div>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       MODAL: CONFIRMACIÓN DE ENTREGA DE PRUEBA / EXAMEN FINAL
+       ======================================================================== -->
+  <div id="modal-submit-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-t-4 border-vedruna-lime space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="submit-confirm-title" class="text-xl font-extrabold text-vedruna-ink">¿Finalizar esta prueba?</h3>
+        <button onclick="closeModal('modal-submit-confirm')" class="text-neutral-400 hover:text-neutral-700 text-xl font-bold px-2">×</button>
+      </div>
+      <p id="submit-confirm-msg" class="text-sm text-neutral-700 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-submit-confirm')" class="px-4 py-2 rounded-xl text-sm font-semibold text-neutral-600 hover:bg-neutral-100">
+          Seguir revisando
+        </button>
+        <button id="btn-confirm-stage-submit" onclick="finishCurrentStage(false)" class="px-5 py-2 rounded-xl text-sm font-extrabold bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink transition">
+          Sí, continuar →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CONFIRMACIÓN PARA DESCARTAR SESIÓN AUTOGUARDADA
+       ======================================================================== -->
+  <div id="modal-discard-session" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-t-4 border-red-500 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-vedruna-ink">¿Descartar sesión guardada?</h3>
+        <button onclick="closeModal('modal-discard-session')" class="text-neutral-400 hover:text-neutral-700 text-xl font-bold px-2">×</button>
+      </div>
+      <p class="text-sm text-neutral-700 leading-relaxed">
+        Se borrarán todas las respuestas y pruebas completadas de la sesión en curso y tendrás que empezar desde la <strong>Prueba 1 de 9</strong>.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-discard-session')" class="px-4 py-2 rounded-xl text-sm font-semibold text-neutral-600 hover:bg-neutral-100">
+          Cancelar
+        </button>
+        <button onclick="confirmDiscardSavedSession()" class="px-5 py-2 rounded-xl text-sm font-extrabold bg-red-600 hover:bg-red-700 text-white transition">
+          Sí, borrar y empezar de cero
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CLAVE PROFESORADO
+       ======================================================================== -->
+  <div id="modal-teacher-auth" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-t-4 border-vedruna-lime space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-vedruna-ink">Configuración Profesorado 🔒</h3>
+        <button onclick="closeModal('modal-teacher-auth')" class="text-neutral-400 hover:text-neutral-700 text-xl font-bold px-2">×</button>
+      </div>
+      <p class="text-sm text-neutral-600">
+        Introduce la clave docente para gestionar la conexión con Google Sheets, los tiempos y el historial.
+      </p>
+      <div class="space-y-2">
+        <label for="teacher-pass-input" class="block text-xs font-bold uppercase tracking-wider text-neutral-500">Clave docente</label>
+        <input
+          id="teacher-pass-input"
+          type="password"
+          placeholder="Introduce la clave..."
+          onkeydown="if(event.key==='Enter') validateTeacherPass()"
+          class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-vedruna-lime"
+        />
+        <p id="teacher-pass-error" class="hidden text-xs font-semibold text-red-600">
+          Clave incorrecta. Inténtalo de nuevo.
+        </p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-teacher-auth')" class="px-4 py-2 rounded-xl text-sm font-semibold text-neutral-600 hover:bg-neutral-100">
+          Cancelar
+        </button>
+        <button onclick="validateTeacherPass()" class="px-5 py-2 rounded-xl text-sm font-bold bg-vedruna-dark hover:bg-black text-white transition">
+          Entrar →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: PANEL DE CONFIGURACIÓN PROFESORADO
+       ======================================================================== -->
+  <div id="modal-teacher-config" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl border-t-4 border-vedruna-lime overflow-hidden">
+      <div class="px-6 py-4 bg-vedruna-charcoal text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-vedruna-lime">ACCESO DOCENTE 🔓</div>
+          <h3 class="text-lg sm:text-xl font-extrabold">Configuración Profesorado & Google Sheets</h3>
+        </div>
+        <button onclick="closeModal('modal-teacher-config')" class="text-neutral-300 hover:text-white text-2xl font-bold px-2">×</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+        <!-- 1. URL Google Apps Script -->
+        <div class="bg-vedruna-bg rounded-xl p-4 sm:p-5 border border-vedruna-border space-y-3">
+          <h4 class="font-extrabold text-sm text-vedruna-ink">1. Conexión con Google Sheets (URL /exec)</h4>
+          <p class="text-xs text-neutral-600">
+            Ya está configurada tu URL oficial. Puedes probar el envío directo desde el botón inferior.
+          </p>
+          <input
+            id="cfg-sheets-url"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs sm:text-sm font-mono-code bg-white focus:outline-none focus:ring-2 focus:ring-vedruna-lime"
+          />
+          <div class="flex flex-wrap gap-2">
+            <button onclick="saveTeacherSettings()" class="px-4 py-2 rounded-xl bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink text-xs font-extrabold transition">
+              💾 Guardar configuración
+            </button>
+            <button onclick="testSheetsConnection()" class="px-4 py-2 rounded-xl bg-vedruna-dark hover:bg-black text-white text-xs font-bold transition">
+              🧪 Probar envío al Sheet
+            </button>
+          </div>
+          <p id="cfg-test-feedback" class="hidden text-xs font-semibold"></p>
+        </div>
+
+        <!-- 2. Tiempos por bloque -->
+        <div class="bg-vedruna-bg rounded-xl p-4 sm:p-5 border border-vedruna-border space-y-4">
+          <h4 class="font-extrabold text-sm text-vedruna-ink">2. Tiempos por tipo de prueba y opciones de revisión</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="cfg-tool-mins" class="block text-xs font-bold text-neutral-600 mb-1">Por Herramienta (min)</label>
+              <input id="cfg-tool-mins" type="number" min="1" max="60" class="w-full px-3.5 py-2 rounded-xl border border-neutral-300 text-sm font-mono-code bg-white" />
+            </div>
+            <div>
+              <label for="cfg-part-mins" class="block text-xs font-bold text-neutral-600 mb-1">Solo Test / Ordenación (min)</label>
+              <input id="cfg-part-mins" type="number" min="1" max="120" class="w-full px-3.5 py-2 rounded-xl border border-neutral-300 text-sm font-mono-code bg-white" />
+            </div>
+            <div>
+              <label for="cfg-final-mins" class="block text-xs font-bold text-neutral-600 mb-1">Examen Final (min)</label>
+              <input id="cfg-final-mins" type="number" min="1" max="180" class="w-full px-3.5 py-2 rounded-xl border border-neutral-300 text-sm font-mono-code bg-white" />
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between gap-4 bg-white p-3.5 rounded-xl border border-vedruna-border cursor-pointer">
+            <div>
+              <div class="text-sm font-bold text-vedruna-ink">Permitir al alumnado ver la revisión detallada de respuestas al terminar todo</div>
+              <div class="text-xs text-neutral-500">Si se desmarca, solo verá su nota media final, el desglose de las 9 pruebas y el estado del envío.</div>
+            </div>
+            <input id="cfg-show-review" type="checkbox" class="w-5 h-5 accent-[#4f6d10] shrink-0" />
+          </label>
+        </div>
+
+        <!-- 3. Código Google Apps Script -->
+        <details class="bg-vedruna-bg rounded-xl border border-vedruna-border overflow-hidden">
+          <summary class="px-4 sm:px-5 py-3.5 font-extrabold text-sm text-vedruna-ink cursor-pointer select-none hover:bg-neutral-200/50 transition">
+            📋 3. Código Google Apps Script (doPost) instalado en tu Sheet
+          </summary>
+          <div class="px-4 sm:px-5 pb-5 pt-2 space-y-3 border-t border-vedruna-border">
+            <div class="rounded-xl overflow-hidden bg-[#1b1d1b] border border-neutral-800">
+              <div class="flex items-center justify-between px-4 py-2 bg-[#121412] border-b border-neutral-800">
+                <span class="font-mono-code text-[11px] uppercase text-neutral-400">Code.gs · Google Apps Script</span>
+                <button onclick="copyAppsScriptCode(this)" class="text-xs font-semibold px-3 py-1 rounded-md bg-neutral-800 hover:bg-neutral-700 text-white transition">
+                  Copiar código
+                </button>
+              </div>
+              <pre id="apps-script-code-block" class="p-4 m-0 font-mono-code text-xs text-neutral-100 overflow-x-auto leading-relaxed"></pre>
+            </div>
+          </div>
+        </details>
+
+        <!-- 4. Historial local -->
+        <div class="bg-vedruna-bg rounded-xl p-4 sm:p-5 border border-vedruna-border space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-sm text-vedruna-ink">4. Historial local en este navegador</h4>
+              <p class="text-xs text-neutral-500">Copia de respaldo de las sesiones completadas en este equipo.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="exportHistoryCSV()" class="px-3 py-1.5 rounded-lg bg-vedruna-dark hover:bg-black text-white text-xs font-bold transition">
+                ⬇ Exportar historial CSV
+              </button>
+              <button onclick="clearLocalHistory()" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+                🗑️ Limpiar historial
+              </button>
+            </div>
+          </div>
+          <div id="teacher-history-table-wrap" class="overflow-x-auto bg-white rounded-xl border border-vedruna-border"></div>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-neutral-50 border-t border-vedruna-border flex justify-end shrink-0">
+        <button onclick="saveTeacherSettings(); closeModal('modal-teacher-config');" class="px-5 py-2 rounded-xl bg-vedruna-dark hover:bg-black text-white text-sm font-bold transition">
+          Guardar y cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-vedruna-dark text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border-l-4 border-vedruna-lime"></div>
+
+  <!-- ========================================================================
+       LÓGICA JAVASCRIPT COMPLETA (9 PRUEBAS + AUTOGUARDADO + GOOGLE SHEETS)
+       ======================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. URL CONECTADA DE GOOGLE APPS SCRIPT Y CLAVES DE ALMACENAMIENTO
+    // =========================================================================
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3NZji11GOSu6-E19b6qbKZ2WeYQ0VsUJL1nENnxjy9WTJCrVgnGRL9jtNT3FcuXotHA/exec";
+
+    const TEACHER_PASS = "VEDRUNA2026";
+    const CFG_STORAGE_KEY = "cd_itinerario9_vedruna_cfg_v1";
+    const HISTORY_STORAGE_KEY = "cd_itinerario9_vedruna_history_v1";
+    const AUTOSAVE_SESSION_KEY = "cd_itinerario9_vedruna_autosave_v1";
+
+    const APPS_SCRIPT_SNIPPET = `function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Data", "Nome", "Correo", "Exame",
+        "Acertos", "Total", "Nota", "Tempo", "Saídas", "Detalle"
+      ]);
+      sheet.getRange(1, 1, 1, 10).setFontWeight("bold").setBackground("#98c72a");
+    }
+
+    sheet.appendRow([
+      new Date(),
+      data.nome || "",
+      data.correo || "",
+      data.exame || "",
+      data.acertos || 0,
+      data.total || 0,
+      data.nota || 0,
+      data.tempo || "",
+      data.saidas || 0,
+      data.detalle || ""
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    // =========================================================================
+    // 2. COMPETENCIAS DIGCOMP Y LAS 9 OPCIONES OBLIGATORIAS
+    // =========================================================================
+    const COMP_NAMES = [
+      { code: "CD1", title: "CD1 · Búsqueda, filtrado y gestión de la información" },
+      { code: "CD2", title: "CD2 · Creación de contenidos digitales y cálculo" },
+      { code: "CD3", title: "CD3 · Comunicación, colaboración y ciudadanía digital" },
+      { code: "CD4", title: "CD4 · Seguridad, privacidad y uso responsable de la IA" }
+    ];
+
+    const STAGES_CONFIG = [
+      { id: "tool_docs", short: "1 · Docs", title: "Herramienta · Documentos de Google", count: 10, mode: "tool", timeGroup: "tool", toolKey: "docs", desc: "10 preguntas específicas sobre Documentos de Google (CD2)." },
+      { id: "tool_sheets", short: "2 · Sheets", title: "Herramienta · Hojas de cálculo", count: 10, mode: "tool", timeGroup: "tool", toolKey: "sheets", desc: "10 preguntas específicas sobre Hojas de cálculo y fórmulas (CD2)." },
+      { id: "tool_canva", short: "3 · Canva", title: "Herramienta · Canva y Presentaciones", count: 10, mode: "tool", timeGroup: "tool", toolKey: "canva", desc: "10 preguntas específicas sobre diseño visual en Canva y presentaciones (CD2)." },
+      { id: "tool_sites", short: "4 · Sites", title: "Herramienta · Google Sites", count: 10, mode: "tool", timeGroup: "tool", toolKey: "sites", desc: "10 preguntas específicas sobre creación de sitios web en Google Sites (CD2)." },
+      { id: "tool_gmail", short: "5 · Gmail", title: "Herramienta · Gmail y Comunicación", count: 10, mode: "tool", timeGroup: "tool", toolKey: "gmail", desc: "10 preguntas específicas sobre correo electrónico, etiquetas y seguridad en Gmail (CD3)." },
+      { id: "tool_cal", short: "6 · Calendar", title: "Herramienta · Google Calendar", count: 10, mode: "tool", timeGroup: "tool", toolKey: "cal", desc: "10 preguntas específicas sobre organización de eventos y reuniones en Google Calendar (CD3)." },
+      { id: "test", short: "7 · Solo Test", title: "Solo Test (Teoría y Herramientas)", count: 20, mode: "test", timeGroup: "part", desc: "20 preguntas tipo test: las 12 de teoría DigComp + 8 aleatorias de herramientas." },
+      { id: "order", short: "8 · Ordenación", title: "Solo Ordenación de Procesos", count: 15, mode: "order", timeGroup: "part", desc: "15 secuencias lógicas de 4 pasos que abarcan las 4 áreas competenciales DigComp." },
+      { id: "final", short: "9 · Examen Final", title: "Examen Final Completo (DigComp)", count: 30, mode: "final", timeGroup: "final", desc: "30 pruebas barajadas: 15 tipo test (12 de teoría + 3 aleatorias de herramientas) y 15 de ordenación de pasos." }
+    ];
+
+    // =========================================================================
+    // 3. BANCO COMPLETO DE PREGUNTAS
+    // =========================================================================
+    const EXAM_THEORY = [
+      { c: 0, q: ['¿Qué operador busca una coincidencia exacta de frase?', 'Comillas " "', 'Guion -', 'Operador OR'] },
+      { c: 0, q: ['El filtro filetype:pdf limita los resultados a…', 'documentos en formato PDF', 'fotografías en alta definición', 'vídeos de streaming'] },
+      { c: 0, q: ['Las respuestas del modo IA de los buscadores…', 'ofrecen resúmenes que siempre deben contrastarse con las fuentes', 'son infalibles y nunca cometen errores', 'no precisan verificación'] },
+      { c: 0, q: ['¿Qué indicador confirma la solidez de una fuente digital?', 'Autoría reconocida y fecha de actualización visible', 'Presencia abundante de anuncios llamativos', 'Colores vistosos en el encabezado'] },
+      { c: 0, q: ['Un sitio web con candado de seguridad HTTPS garantiza siempre que el texto es verídico.', 'Falso', 'Verdadero'] },
+      { c: 0, q: ['Todo trabajo académico riguroso debe incluir…', 'la bibliografía completa de las fuentes consultadas', 'únicamente imágenes descargadas', 'solamente el nombre del estudiante'] },
+      { c: 3, q: ['¿Cuál de las siguientes opciones constituye la contraseña más robusta?', 'Mi.Gato#ComeEn2026', '12345678', 'mariagarcia'] },
+      { c: 3, q: ['Reutilizar la misma contraseña idéntica en todas tus cuentas de internet es seguro.', 'Falso', 'Verdadero'] },
+      { c: 3, q: ['Al configurar una cuenta en una red social, la recomendación de privacidad inicial es…', 'perfil privado con visibilidad restringida', 'perfil público abierto a todo el mundo', 'no configurar la privacidad'] },
+      { c: 2, q: ['El rol colaborativo que permite únicamente visualizar un documento sin alterar nada es…', 'Lector', 'Editor', 'Propietario'] },
+      { c: 1, q: ['En Formularios de Google, para permitir que se elijan múltiples opciones a la vez utilizas…', 'Casillas de verificación', 'Respuesta corta', 'Desplegable de opción única'] },
+      { c: 3, q: ['Es una práctica ética presentar como trabajo escolar propio un texto generado íntegramente por IA.', 'Falso', 'Verdadero'] }
+    ];
+
+    const EXAM_ORDER = [
+      [0, 'Búsqueda metódica de información fiable', ['Definir con precisión el objetivo de la búsqueda', 'Formular la consulta empleando palabras clave y operadores', 'Evaluar la autoría, fecha y contraste de los resultados', 'Anotar la cita de la fuente consultada en la bibliografía']],
+      [0, 'Filtrado de resultados en un motor de búsqueda', ['Escribir los términos de consulta en el buscador', 'Abrir el menú de Herramientas o Filtros de búsqueda', 'Seleccionar el formato deseado o rango de fechas', 'Analizar los resultados depurados en pantalla']],
+      [0, 'Protocolo de verificación ante una noticia dudosa', ['Leer el contenido completo y no solo el titular', 'Investigar el autor y la fecha original de publicación', 'Contrastar la noticia en agencias o medios de referencia', 'Decidir críticamente si es veraz antes de compartirla']],
+      [1, 'Estructuración de una presentación digital', ['Diseñar el esquema conceptual y repartir una idea por diapositiva', 'Seleccionar una plantilla limpia con alto contraste cromático', 'Incorporar imágenes con licencia y textos concisos', 'Ensayar la exposición oral con control de tiempo']],
+      [1, 'Aplicación de fórmulas en hoja de cálculo', ['Hacer clic sobre la celda donde irá el resultado', 'Escribir el signo igual (=) para iniciar la fórmula', 'Indicar el nombre de la función y el rango de celdas entre paréntesis', 'Pulsar Intro y verificar el cálculo obtenido']],
+      [1, 'Diseño de un cartel en Canva', ['Elegir una plantilla acorde al mensaje', 'Personalizar los textos y la paleta de colores', 'Integrar ilustraciones o fotografías con permiso de uso', 'Descargar el archivo en formato PDF para impresión']],
+      [1, 'Diseño de un Formulario de Google', ['Asignar un título claro y una descripción al formulario', 'Crear las preguntas seleccionando el tipo de campo idóneo', 'Revisar la experiencia del usuario mediante la Vista previa', 'Obtener y compartir el enlace de participación']],
+      [2, 'Redacción de un correo formal', ['Definir un Asunto preciso que resuma el mensaje', 'Iniciar con un saludo cordial y respetuoso', 'Exponer con claridad y síntesis la consulta', 'Cerrar con una despedida formal y firma']],
+      [2, 'Comunicación respetuosa en foros y chats', ['Leer con atención el mensaje completo previo', 'Reflexionar la respuesta manteniendo un tono constructivo', 'Redactar con claridad evitando escribir todo en mayúsculas', 'Revisar la ortografía antes de pulsar Enviar']],
+      [2, 'Compartición segura de carpetas en la nube', ['Hacer clic en el botón Compartir de la carpeta', 'Introducir las direcciones de correo específicas de los miembros', 'Asignar el permiso mínimo indispensable (Lector o Editor)', 'Enviar la invitación sin habilitar accesos públicos masivos']],
+      [2, 'Coedición en un documento compartido', ['Abrir el documento compartido con el equipo', 'Redactar únicamente la sección pactada', 'Utilizar los comentarios para sugerir cambios al trabajo de otros', 'Recurrir al historial de versiones si surge una pérdida de datos']],
+      [3, 'Creación de una contraseña robusta', ['Idear una frase larga y significativa fácil de recordar', 'Combinar letras mayúsculas y minúsculas', 'Intercalar números y caracteres especiales o símbolos', 'Utilizarla de manera exclusiva para esa cuenta']],
+      [3, 'Detección y respuesta ante intento de Phishing', ['Desconfiar de la urgencia injustificada y enlaces extraños', 'No pulsar ningún enlace ni descargar adjuntos dudosos', 'Comprobar el estado directamente en la web oficial del servicio', 'Reportar el mensaje como spam o phishing y eliminarlo']],
+      [3, 'Configuración de privacidad en redes sociales', ['Acceder al apartado de Configuración y Privacidad', 'Establecer la visibilidad de la cuenta en modo Privado', 'Restringir quién puede etiquetarte o visualizar tus publicaciones', 'Aceptar solicitudes de amistad solo de personas conocidas']],
+      [3, 'Uso responsable de herramientas de Inteligencia Artificial', ['Formular peticiones detalladas y éticas al asistente', 'Someter a verificación crítica los datos y fuentes facilitados', 'Citar con honestidad el soporte de la IA en la entrega', 'Presentar un trabajo elaborado y comprendido por ti mismo']]
+    ];
+
+    const BANK = {
+      docs: [
+        ['¿Para qué sirve sobre todo Documentos de Google?', 'Para escribir y dar formato a textos', 'Para hacer cálculos con fórmulas', 'Para hacer videollamadas'],
+        ['Documentos guarda los cambios automáticamente en Drive.', 'Verdadero', 'Falso'],
+        ['¿Qué atajo deshace el último cambio realizado?', 'Ctrl + Z', 'Ctrl + V', 'Ctrl + X'],
+        ['Para crear un índice automático navegable debes aplicar…', 'estilos de título (Título 1, 2…)', 'espacios en blanco y guiones manuales', 'color rojo a las palabras'],
+        ['¿Qué función cumple el modo "Sugerencias"?', 'Proponer cambios que el propietario acepta o rechaza', 'Borrar permanentemente el archivo', 'Cambiar la titularidad del documento'],
+        ['¿Desde qué menú se añade una imagen al documento?', 'Insertar > Imagen', 'Archivo > Imprimir', 'Ver > Pantalla completa'],
+        ['El historial de versiones permite restaurar un estado anterior del documento.', 'Verdadero', 'Falso'],
+        ['¿Qué atajo de teclado abre el buscador de palabras en el documento?', 'Ctrl + F', 'Ctrl + P', 'Ctrl + X'],
+        ['Para exportar tu trabajo sin que se altere el diseño seleccionas…', 'Archivo > Descargar > Documento PDF (.pdf)', 'Insertar > Tabla', 'Formato > Interlineado'],
+        ['Para que dos compañeras redacten a la vez en tiempo real, su permiso debe ser…', 'Editor', 'Lector', 'Sin acceso']
+      ],
+      sheets: [
+        ['Una celda se identifica por su columna y su fila, por ejemplo…', 'B3', '3B3', 'Fila B'],
+        ['Toda fórmula en una hoja de cálculo debe iniciarse obligatoriamente con el signo…', '=', '#', '@'],
+        ['¿Qué resultado calcula la fórmula =SUMA(A1:A5)?', 'La suma total de los valores entre A1 y A5', 'El promedio de A1 y A5', 'El número de celdas no vacías'],
+        ['La función =PROMEDIO(B2:B5) calcula…', 'la media aritmética', 'el valor máximo', 'el total acumulado'],
+        ['¿Qué función devuelve el valor numérico más alto de un rango?', '=MAX()', '=MIN()', '=SUMA()'],
+        ['Para visualizar datos mediante barras, líneas o sectores insertas un…', 'gráfico', 'comentario', 'hipervínculo'],
+        ['Al ordenar los datos de la A a la Z, las filas se reorganizan según el criterio elegido.', 'Verdadero', 'Falso'],
+        ['Para presentar el número 0.25 como 25 % aplicas el formato…', 'porcentaje', 'fecha', 'texto plano'],
+        ['Si modificas un dato numérico del que depende una fórmula, el resultado…', 'se recalcula automáticamente', 'permanece inalterable', 'se borra de la celda'],
+        ['Las columnas se identifican con letras y las filas con números correlativos.', 'Verdadero', 'Falso']
+      ],
+      canva: [
+        ['Canva es una plataforma orientada principalmente a…', 'diseñar presentaciones, infografías y carteles', 'programar algoritmos en la nube', 'administrar buzones de correo'],
+        ['En Canva puedes iniciar un proyecto a partir de una plantilla prediseñada.', 'Verdadero', 'Falso'],
+        ['¿Qué recursos encontramos en la pestaña "Elementos"?', 'Formas geométricas, iconos, gráficos e ilustraciones', 'Únicamente fuentes tipográficas', 'La configuración del servidor'],
+        ['Para asegurar que un cartel sea legible a distancia conviene…', 'poco texto y alto contraste cromático', 'párrafos extensos y letra muy pequeña', 'colores de texto idénticos al fondo'],
+        ['Para guardar tu diseño como imagen rasterizada de alta calidad seleccionas…', 'Compartir > Descargar > PNG', 'Archivo > Imprimir etiquetas', 'Ver > Cuadrícula'],
+        ['Es posible invitar a otros compañeros a colaborar en tiempo real en un diseño de Canva.', 'Verdadero', 'Falso'],
+        ['Al emplear fotografías externas en un diseño escolar debes…', 'respetar su licencia de uso y autoría', 'utilizarlas sin comprobar nada', 'cambiarles el color únicamente'],
+        ['Para dar coherencia visual a una presentación se recomienda…', 'mantener la misma paleta de colores y tipografías', 'usar una tipografía diferente en cada frase', 'diseñar cada diapositiva al azar'],
+        ['¿Qué formato es el más recomendable para entregar un dossier listo para imprimir?', 'PDF', 'Archivo de audio MP3', 'Hoja de cálculo CSV'],
+        ['En una presentación de diapositivas eficaz, cada diapositiva debe contener…', 'una sola idea principal', 'el tema entero concentrado', 'párrafos copiados de internet']
+      ],
+      sites: [
+        ['Google Sites permite…', 'construir páginas web sin necesidad de programar', 'editar pistas de audio', 'realizar balances contables'],
+        ['En Sites puedes estructurar el sitio con múltiples páginas y un menú de navegación.', 'Verdadero', 'Falso'],
+        ['Para incrustar un documento alojado en tu Drive utilizas…', 'Insertar > Drive', 'Formato > Negrita', 'Archivo > Salir'],
+        ['Antes de compartir tu sitio terminado debes…', 'configurar la visibilidad y quién tiene acceso', 'borrar las páginas de prueba', 'cambiar de sistema operativo'],
+        ['¿Qué botón hace que el sitio web sea accesible en la red?', 'Publicar', 'Vista previa', 'Rehacer'],
+        ['La función "Vista previa" te permite comprobar…', 'cómo se verá el sitio en móviles, tabletas y PC antes de publicarlo', 'el código binario del servidor', 'la contraseña de los lectores'],
+        ['Un sitio web educativo de calidad se caracteriza por una navegación clara y textos sintetizados.', 'Verdadero', 'Falso'],
+        ['Es posible integrar vídeos educativos de YouTube directamente en una página de Sites.', 'Verdadero', 'Falso'],
+        ['En un sitio web escolar público, ¿qué dato NUNCA se debe divulgar?', 'Dirección particular y número telefónico de menores', 'El título del proyecto de clase', 'La bibliografía empleada'],
+        ['Para que un compañero colabore construyendo páginas contigo le otorgas rol de…', 'editor', 'lector', 'sin permisos']
+      ],
+      gmail: [
+        ['El campo Asunto de un correo electrónico debe…', 'sintetizar con precisión el contenido del mensaje', 'dejarse siempre vacío', 'redactarse íntegramente en MAYÚSCULAS'],
+        ['La estructura de un correo formal incluye…', 'saludo cordial, exposición clara y despedida con firma', 'únicamente emoticonos', 'solo archivos adjuntos sin texto'],
+        ['El campo CCO remite una copia sin revelar la dirección a los demás destinatarios.', 'Verdadero', 'Falso'],
+        ['Para anexar una tarea en formato digital al correo la añades como…', 'archivo adjunto', 'asunto', 'etiqueta'],
+        ['¿Qué acción responde exclusivamente al remitente original del mensaje?', 'Responder', 'Responder a todos', 'Reenviar'],
+        ['Un correo que solicita contraseñas con carácter de urgencia bajo amenaza de bloqueo es…', 'un ataque de phishing', 'un aviso oficial legítimo', 'una felicitación'],
+        ['Las etiquetas y filtros de Gmail facilitan la clasificación del correo recibido.', 'Verdadero', 'Falso'],
+        ['Si recibes spam publicitario no deseado debes…', 'marcarlo como spam y evitar pulsar sus enlaces', 'responder con tus datos para quejarte', 'reenviarlo a tus compañeros'],
+        ['Antes de pulsar el botón "Enviar" resulta imprescindible revisar…', 'destinatarios, texto del asunto y archivos adjuntos', 'la marca del monitor', 'el brillo de la pantalla'],
+        ['Durante unos segundos tras el envío, Gmail permite cancelar la salida pulsando…', 'Deshacer', 'Archivar', 'Posponer']
+      ],
+      cal: [
+        ['Google Calendar está diseñado para…', 'gestionar eventos, calendarios y recordatorios', 'retocar fotografías', 'maquetar revistas'],
+        ['Un evento de Calendar puede configurarse con fecha, hora, ubicación y videollamada.', 'Verdadero', 'Falso'],
+        ['Para recibir un aviso antes de que dé comienzo una entrega agregas una…', 'notificación o recordatorio', 'etiqueta de color', 'hoja de cálculo'],
+        ['Para convocar a otra persona a una reunión añades en el evento su…', 'correo electrónico institucional o personal', 'contraseña', 'número de DNI'],
+        ['¿Cómo se vincula una sesión virtual al evento de calendario?', 'Añadiendo una videollamada de Google Meet', 'Cambiando el color del calendario', 'Imprimiendo la invitación'],
+        ['Es posible mantener calendarios independientes para asuntos académicos y personales.', 'Verdadero', 'Falso'],
+        ['La función de "Repetición de evento" es ideal para…', 'horarios de clases y rutinas periódicas', 'citas excepcionales únicas', 'eliminar recordatorios'],
+        ['Una fecha límite de entrega académica conviene registrarla…', 'como evento o tarea con notificación previa', 'sin fecha fijada', 'confiando solo en la memoria'],
+        ['Si dos convocatorias coinciden en la misma franja horaria en Calendar…', 'se solapan visualmente para que decidas o reprogrames', 'se cancelan ambas', 'se fusionan en una sola'],
+        ['Compartir un calendario obliga necesariamente a otorgar permisos de modificación.', 'Falso', 'Verdadero']
+      ]
+    };
+
+    const TOOL_COMP_MAP = { docs: 1, sheets: 1, canva: 1, sites: 1, gmail: 2, cal: 2 };
+
+    // =========================================================================
+    // 4. ESTADO GLOBAL, AUTOGUARDADO Y UTILIDADES
+    // =========================================================================
+    let teacherConfig = {
+      sheetsUrl: DEFAULT_APPS_SCRIPT_URL,
+      showReview: true,
+      toolMinutes: 8,
+      partMinutes: 15,
+      finalMinutes: 25
+    };
+
+    let sessionState = null;
+    let timerInterval = null;
+    let lastResultPayload = null;
+    let lastCompletedStages = null;
+    let lastCompBreakdown = null;
+    let lastExitTimestamp = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getMinutesForStage(stage) {
+      if (stage.timeGroup === "final") return teacherConfig.finalMinutes;
+      if (stage.timeGroup === "part") return teacherConfig.partMinutes;
+      return teacherConfig.toolMinutes;
+    }
+
+    // -------------------------------------------------------------------------
+    // SISTEMA DE AUTOGUARDADO EN SESSIONSTORAGE + RESPALDO EN LOCALSTORAGE
+    // -------------------------------------------------------------------------
+    function persistSessionState() {
+      if (!sessionState || !sessionState.active) return;
+      try {
+        const snapshot = JSON.stringify({
+          savedAt: Date.now(),
+          sessionState: sessionState
+        });
+        sessionStorage.setItem(AUTOSAVE_SESSION_KEY, snapshot);
+        localStorage.setItem(AUTOSAVE_SESSION_KEY, snapshot);
+      } catch (e) {
+        console.error("No se pudo autoguardar la sesión:", e);
+      }
+    }
+
+    function getSavedSessionSnapshot() {
+      try {
+        const raw = sessionStorage.getItem(AUTOSAVE_SESSION_KEY) || localStorage.getItem(AUTOSAVE_SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.sessionState || !parsed.sessionState.active) return null;
+        // Descartar borradores de hace más de 24 horas
+        if (parsed.savedAt && (Date.now() - parsed.savedAt > 24 * 60 * 60 * 1000)) {
+          clearSavedSessionState();
+          return null;
+        }
+        return parsed.sessionState;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearSavedSessionState() {
+      try {
+        sessionStorage.removeItem(AUTOSAVE_SESSION_KEY);
+        localStorage.removeItem(AUTOSAVE_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    window.addEventListener("beforeunload", () => {
+      if (sessionState && sessionState.active) {
+        persistSessionState();
+      }
+    });
+
+    function checkAndRenderResumeCard() {
+      const card = document.getElementById("resume-session-card");
+      const saved = getSavedSessionSnapshot();
+      if (!saved) {
+        card.classList.add("hidden");
+        return;
+      }
+
+      const totalStages = STAGES_CONFIG.length;
+      const doneList = (saved.completedStages || []).filter(Boolean);
+      const completedCount = doneList.length;
+
+      document.getElementById("resume-student-name").textContent = saved.studentName;
+      document.getElementById("resume-student-email").textContent = saved.studentEmail;
+
+      if (saved.inTransition) {
+        const nextIdx = saved.currentStageIdx + 1;
+        const nextTitle = STAGES_CONFIG[nextIdx] ? STAGES_CONFIG[nextIdx].title : "Siguiente prueba";
+        document.getElementById("resume-stage-info").textContent = `Transición a Prueba ${nextIdx + 1} de ${totalStages}`;
+        document.getElementById("resume-question-info").textContent = `Siguiente: ${nextTitle}`;
+        document.getElementById("resume-time-info").textContent = `Salidas registradas: ${saved.exitsCount || 0}`;
+      } else if (saved.currentStage) {
+        const st = saved.currentStage;
+        const qNum = (st.currentIdx || 0) + 1;
+        const qTot = st.questions ? st.questions.length : 0;
+        document.getElementById("resume-stage-info").textContent =
+          `Prueba ${saved.currentStageIdx + 1} de ${totalStages} · ${st.meta.short}`;
+        document.getElementById("resume-question-info").textContent =
+          `Pregunta ${qNum} de ${qTot}`;
+        document.getElementById("resume-time-info").textContent =
+          `Tiempo restante bloque: ${formatMMSS(st.remainingSeconds)} · Salidas: ${saved.exitsCount || 0}`;
+      }
+
+      if (completedCount > 0) {
+        const avg = (doneList.reduce((acc, s) => acc + s.nota, 0) / completedCount).toFixed(2);
+        document.getElementById("resume-completed-info").textContent =
+          `${completedCount} prueba(s) superada(s) · Media: ${avg}/10`;
+      } else {
+        document.getElementById("resume-completed-info").textContent =
+          "En la 1ª prueba del recorrido";
+      }
+
+      card.classList.remove("hidden");
+    }
+
+    function resumeSavedSession() {
+      const saved = getSavedSessionSnapshot();
+      if (!saved) {
+        showToast("No se encontró ninguna sesión guardada");
+        checkAndRenderResumeCard();
+        return;
+      }
+
+      sessionState = saved;
+      requestExamFullscreen();
+
+      document.getElementById("screen-login").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+
+      if (sessionState.inTransition) {
+        const lastDone = sessionState.completedStages[sessionState.currentStageIdx];
+        showStageTransition(lastDone);
+      } else {
+        const st = sessionState.currentStage;
+        const alreadySpentSec = Math.max(0, st.totalSeconds - st.remainingSeconds);
+        st.startedAt = Date.now() - alreadySpentSec * 1000;
+
+        const totalStages = STAGES_CONFIG.length;
+        const isFinal = st.meta.mode === "final";
+
+        document.getElementById("screen-transition").classList.add("hidden");
+        document.getElementById("screen-exam").classList.remove("hidden");
+
+        document.getElementById("exam-header-student").textContent = sessionState.studentName;
+        document.getElementById("exam-header-email").textContent = sessionState.studentEmail;
+        document.getElementById("exam-header-title").textContent =
+          `Prueba ${sessionState.currentStageIdx + 1} de ${totalStages} · ${st.meta.title}`;
+        document.getElementById("exam-exits-count").textContent = String(sessionState.exitsCount);
+        document.getElementById("btn-header-submit").textContent = isFinal ? "Entregar Examen Final" : "Finalizar prueba";
+        document.getElementById("sidebar-stage-title").textContent = isFinal
+          ? "Mapa Examen Final"
+          : `Mapa Prueba ${sessionState.currentStageIdx + 1}/${totalStages}`;
+
+        renderStagesStepper();
+        renderSidebarCompletedStages();
+        renderCurrentQuestion();
+        startStageTimer();
+      }
+
+      persistSessionState();
+      showToast("Sesión retomada exactamente por donde ibas");
+    }
+
+    function discardSavedSessionPrompt() {
+      openModal("modal-discard-session");
+    }
+
+    function confirmDiscardSavedSession() {
+      clearSavedSessionState();
+      sessionState = null;
+      closeModal("modal-discard-session");
+      checkAndRenderResumeCard();
+      showToast("Sesión guardada descartada");
+    }
+
+    function loadTeacherConfig() {
+      try {
+        const raw = localStorage.getItem(CFG_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          teacherConfig = {
+            sheetsUrl: parsed.sheetsUrl || DEFAULT_APPS_SCRIPT_URL,
+            showReview: parsed.showReview !== undefined ? parsed.showReview : true,
+            toolMinutes: Number(parsed.toolMinutes) || 8,
+            partMinutes: Number(parsed.partMinutes) || 15,
+            finalMinutes: Number(parsed.finalMinutes) || 25
+          };
+        } else {
+          teacherConfig.sheetsUrl = DEFAULT_APPS_SCRIPT_URL;
+        }
+      } catch (e) {
+        teacherConfig.sheetsUrl = DEFAULT_APPS_SCRIPT_URL;
+      }
+      refreshLoginUI();
+    }
+
+    function getLocalHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function appendLocalHistory(record) {
+      const list = getLocalHistory();
+      list.unshift(record);
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(list.slice(0, 120)));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. GENERACIÓN DE PREGUNTAS PARA LAS 9 OPCIONES
+    // =========================================================================
+    function buildTestItem(comp, qArr) {
+      const correctText = qArr[1];
+      let opts = qArr.slice(1);
+      if (opts.length === 2 && opts.includes("Verdadero") && opts.includes("Falso")) {
+        opts = ["Verdadero", "Falso"];
+      } else {
+        opts = shuffleArray(opts);
+      }
+      return {
+        type: "test",
+        comp: comp,
+        question: qArr[0],
+        options: opts,
+        correctText: correctText
+      };
+    }
+
+    function buildOrderItem(orderArr) {
+      const steps = orderArr[2];
+      return {
+        type: "order",
+        comp: orderArr[0],
+        title: orderArr[1],
+        steps: steps,
+        shuffledIndices: shuffleArray(steps.map((_, idx) => idx))
+      };
+    }
+
+    function getAllToolQuestionsPool() {
+      const pool = [];
+      Object.keys(BANK).forEach(key => {
+        const comp = TOOL_COMP_MAP[key];
+        BANK[key].forEach(qArr => pool.push({ comp, qArr }));
+      });
+      return pool;
+    }
+
+    function generateStageQuestions(stage) {
+      if (stage.mode === "final") {
+        const theoryItems = EXAM_THEORY.map(item => buildTestItem(item.c, item.q));
+        const toolPool = shuffleArray(getAllToolQuestionsPool()).slice(0, 3);
+        const toolItems = toolPool.map(item => buildTestItem(item.comp, item.qArr));
+        const orderItems = EXAM_ORDER.map(o => buildOrderItem(o));
+        return shuffleArray([...theoryItems, ...toolItems, ...orderItems]);
+      }
+
+      if (stage.mode === "test") {
+        const theoryItems = EXAM_THEORY.map(item => buildTestItem(item.c, item.q));
+        const toolPool = shuffleArray(getAllToolQuestionsPool()).slice(0, 8);
+        const toolItems = toolPool.map(item => buildTestItem(item.comp, item.qArr));
+        return shuffleArray([...theoryItems, ...toolItems]);
+      }
+
+      if (stage.mode === "order") {
+        return shuffleArray(EXAM_ORDER.map(o => buildOrderItem(o)));
+      }
+
+      const comp = TOOL_COMP_MAP[stage.toolKey];
+      return shuffleArray(BANK[stage.toolKey].map(qArr => buildTestItem(comp, qArr)));
+    }
+
+    // =========================================================================
+    // 6. PANTALLA 1: VALIDACIÓN E INICIO DE SESIÓN CONTINUA (9 FASES)
+    // =========================================================================
+    function refreshLoginUI() {
+      const pill = document.getElementById("sheets-status-pill");
+      if (teacherConfig.sheetsUrl && teacherConfig.sheetsUrl.trim().startsWith("http")) {
+        pill.textContent = "🟢 Google Sheets conectado";
+        pill.className = "text-[11px] font-bold px-3 py-1 rounded-full bg-vedruna-lime/20 text-vedruna-olive";
+      } else {
+        pill.textContent = "⚪ Sheets sin configurar";
+        pill.className = "text-[11px] font-semibold px-3 py-1 rounded-full bg-neutral-100 text-neutral-600 border border-vedruna-border";
+      }
+
+      const totalMins = STAGES_CONFIG.reduce((acc, st) => acc + getMinutesForStage(st), 0);
+      document.getElementById("login-total-time-badge").textContent = `Tiempo máx. total: ${totalMins} min`;
+
+      const preview = document.getElementById("login-stages-preview");
+      preview.innerHTML = STAGES_CONFIG.map((st, i) => {
+        const isFinal = st.mode === "final";
+        const mins = getMinutesForStage(st);
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border ${
+            isFinal
+              ? "sm:col-span-2 bg-vedruna-charcoal text-white border-vedruna-charcoal font-bold"
+              : "bg-white border-vedruna-border text-vedruna-ink font-semibold"
+          }">
+            <span>${isFinal ? "🔒 9." : `${i + 1}.`} ${escapeHtml(st.title)}</span>
+            <span class="font-mono-code text-[11px] shrink-0 ${isFinal ? "text-vedruna-lime" : "text-neutral-500"}">
+              ${st.count} preg. · ${mins} min
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      checkAndRenderResumeCard();
+    }
+
+    function clearFieldError(field) {
+      const el = document.getElementById(`error-${field}`);
+      if (el) el.classList.add("hidden");
+    }
+
+    function handleStartSession(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("student-name").value.trim();
+      const emailInput = document.getElementById("student-email").value.trim().toLowerCase();
+
+      let valid = true;
+
+      if (nameInput.length < 3) {
+        const err = document.getElementById("error-name");
+        err.textContent = "Escribe tu nombre y apellidos (mínimo 3 caracteres).";
+        err.classList.remove("hidden");
+        valid = false;
+      }
+
+      const emailRegex = /^[a-z0-9._%+-]+@a\.vedrunavigo\.es$/i;
+      if (!emailRegex.test(emailInput)) {
+        const err = document.getElementById("error-email");
+        err.textContent = "El correo debe terminar en @a.vedrunavigo.es (ej.: nombre.apellido@a.vedrunavigo.es).";
+        err.classList.remove("hidden");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      clearSavedSessionState();
+
+      sessionState = {
+        active: true,
+        inTransition: false,
+        studentName: nameInput,
+        studentEmail: emailInput,
+        currentStageIdx: 0,
+        completedStages: [],
+        exitsCount: 0,
+        currentStage: null
+      };
+
+      requestExamFullscreen();
+      launchStage(0);
+    }
+
+    function launchStage(stageIdx) {
+      const stageMeta = STAGES_CONFIG[stageIdx];
+      const questions = generateStageQuestions(stageMeta);
+      const durationMinutes = getMinutesForStage(stageMeta);
+      const totalStages = STAGES_CONFIG.length;
+
+      sessionState.currentStageIdx = stageIdx;
+      sessionState.inTransition = false;
+      sessionState.currentStage = {
+        meta: stageMeta,
+        questions: questions,
+        answers: questions.map(q => (q.type === "order" ? [] : null)),
+        flagged: new Array(questions.length).fill(false),
+        currentIdx: 0,
+        totalSeconds: durationMinutes * 60,
+        remainingSeconds: durationMinutes * 60,
+        startedAt: Date.now()
+      };
+
+      document.getElementById("screen-login").classList.add("hidden");
+      document.getElementById("screen-transition").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-exam").classList.remove("hidden");
+
+      document.getElementById("exam-header-student").textContent = sessionState.studentName;
+      document.getElementById("exam-header-email").textContent = sessionState.studentEmail;
+      document.getElementById("exam-header-title").textContent = `Prueba ${stageIdx + 1} de ${totalStages} · ${stageMeta.title}`;
+      document.getElementById("exam-exits-count").textContent = String(sessionState.exitsCount);
+
+      const isFinal = stageMeta.mode === "final";
+      document.getElementById("btn-header-submit").textContent = isFinal ? "Entregar Examen Final" : "Finalizar prueba";
+      document.getElementById("sidebar-stage-title").textContent = isFinal ? "Mapa Examen Final" : `Mapa Prueba ${stageIdx + 1}/${totalStages}`;
+
+      renderStagesStepper();
+      renderSidebarCompletedStages();
+      renderCurrentQuestion();
+      persistSessionState();
+      startStageTimer();
+    }
+
+    function startNextStage() {
+      if (!sessionState || !sessionState.active) return;
+      requestExamFullscreen();
+      launchStage(sessionState.currentStageIdx + 1);
+    }
+
+    function requestExamFullscreen() {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (req) {
+        try {
+          const p = req.call(el);
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (e) {}
+      }
+      document.getElementById("fullscreen-warning-banner").classList.add("hidden");
+    }
+
+    function exitExamFullscreen() {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) {
+          try { ex.call(document).catch(() => {}); } catch (e) {}
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. CONTROL DE SALIDAS DE PANTALLA Y PESTAÑAS DURANTE TODA LA SESIÓN
+    // =========================================================================
+    function registerExamExit(showBanner = false) {
+      if (!sessionState || !sessionState.active) return;
+      const now = Date.now();
+      if (now - lastExitTimestamp > 1200) {
+        sessionState.exitsCount += 1;
+        lastExitTimestamp = now;
+        document.getElementById("exam-exits-count").textContent = String(sessionState.exitsCount);
+        document.getElementById("trans-exits-count").textContent = String(sessionState.exitsCount);
+        persistSessionState();
+      }
+      if (showBanner && !sessionState.inTransition) {
+        document.getElementById("fullscreen-warning-banner").classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && sessionState && sessionState.active) {
+        registerExamExit(false);
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (sessionState && sessionState.active) {
+        registerExamExit(false);
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!sessionState || !sessionState.active) return;
+      if (!document.fullscreenElement) {
+        registerExamExit(true);
+      } else {
+        document.getElementById("fullscreen-warning-banner").classList.add("hidden");
+      }
+    });
+
+    // =========================================================================
+    // 8. RELOJ DE CADA PRUEBA (CON AUTOGUARDADO PERIÓDICO)
+    // =========================================================================
+    function startStageTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!sessionState || !sessionState.active || sessionState.inTransition) {
+          clearInterval(timerInterval);
+          return;
+        }
+        sessionState.currentStage.remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        // Sincronizar tiempo restante cada 3 segundos
+        if (sessionState.currentStage.remainingSeconds % 3 === 0) {
+          persistSessionState();
+        }
+
+        if (sessionState.currentStage.remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishCurrentStage(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const box = document.getElementById("exam-timer-box");
+      const rem = sessionState.currentStage.remainingSeconds;
+      box.textContent = formatMMSS(rem);
+
+      box.classList.remove(
+        "text-vedruna-lime", "text-amber-300", "border-amber-400",
+        "text-white", "bg-red-600", "border-red-400", "timer-urgent",
+        "bg-vedruna-dark", "border-neutral-600"
+      );
+
+      if (rem <= 45) {
+        box.classList.add("bg-red-600", "text-white", "border-red-400", "timer-urgent");
+      } else if (rem <= 120) {
+        box.classList.add("bg-vedruna-dark", "text-amber-300", "border-amber-400");
+      } else {
+        box.classList.add("bg-vedruna-dark", "text-vedruna-lime", "border-neutral-600");
+      }
+    }
+
+    // =========================================================================
+    // 9. STEPPER SUPERIOR Y RENDERIZADO DE PREGUNTAS
+    // =========================================================================
+    function renderStagesStepper() {
+      const stepper = document.getElementById("stages-stepper");
+      stepper.innerHTML = STAGES_CONFIG.map((st, idx) => {
+        const done = sessionState.completedStages[idx];
+        const isCurrent = idx === sessionState.currentStageIdx;
+
+        if (done) {
+          return `
+            <div class="px-2.5 py-1 rounded-lg bg-vedruna-lime/20 border border-vedruna-lime/50 text-vedruna-lime text-[11px] font-bold whitespace-nowrap flex items-center gap-1">
+              <span>✓</span>
+              <span>${escapeHtml(st.short)}</span>
+              <span class="font-mono-code">(${done.nota.toFixed(1)})</span>
+            </div>
+          `;
+        }
+        if (isCurrent) {
+          return `
+            <div class="px-2.5 py-1 rounded-lg bg-vedruna-lime text-vedruna-ink text-[11px] font-extrabold whitespace-nowrap">
+              ● ${escapeHtml(st.short)}
+            </div>
+          `;
+        }
+        return `
+          <div class="px-2.5 py-1 rounded-lg bg-vedruna-charcoalLight text-neutral-400 text-[11px] font-semibold whitespace-nowrap">
+            ${st.mode === "final" ? "🔒" : "○"} ${escapeHtml(st.short)}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSidebarCompletedStages() {
+      const wrap = document.getElementById("sidebar-completed-stages");
+      const avgEl = document.getElementById("sidebar-media-parcial");
+      const completed = sessionState.completedStages.filter(Boolean);
+
+      if (completed.length === 0) {
+        avgEl.textContent = "Media: —";
+        wrap.innerHTML = `<div class="text-neutral-400 italic">Completa la Prueba 1 para ver tu media acumulada.</div>`;
+        return;
+      }
+
+      const sumNotas = completed.reduce((acc, item) => acc + item.nota, 0);
+      const runningAvg = (sumNotas / completed.length).toFixed(2);
+      avgEl.textContent = `Media: ${runningAvg}/10`;
+
+      wrap.innerHTML = completed.map(item => `
+        <div class="flex items-center justify-between bg-vedruna-bg px-2.5 py-1.5 rounded-lg border border-vedruna-border">
+          <span class="font-semibold text-neutral-700 truncate">${escapeHtml(item.short)}</span>
+          <span class="font-mono-code font-bold ${item.nota >= 7 ? "text-vedruna-olive" : "text-red-600"}">
+            ${item.nota.toFixed(2)}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function isQuestionAnswered(idx) {
+      const st = sessionState.currentStage;
+      const q = st.questions[idx];
+      const ans = st.answers[idx];
+      if (q.type === "test") return ans !== null;
+      return Array.isArray(ans) && ans.length === q.steps.length;
+    }
+
+    function renderCurrentQuestion() {
+      const st = sessionState.currentStage;
+      const idx = st.currentIdx;
+      const total = st.questions.length;
+      const q = st.questions[idx];
+      const isFlagged = st.flagged[idx];
+      const compInfo = COMP_NAMES[q.comp];
+
+      document.getElementById("q-number-badge").textContent = `Pregunta ${idx + 1} / ${total}`;
+      document.getElementById("q-comp-badge").textContent = compInfo.title;
+      document.getElementById("q-type-badge").textContent = q.type === "test" ? "Opción múltiple" : "Ordenar pasos";
+      document.getElementById("q-flag-indicator").classList.toggle("hidden", !isFlagged);
+
+      const body = document.getElementById("q-body-container");
+
+      if (q.type === "test") {
+        const chosenText = st.answers[idx];
+        const letters = ["A", "B", "C", "D"];
+        body.innerHTML = `
+          <h2 class="text-base sm:text-lg font-bold text-vedruna-ink leading-relaxed">
+            ${escapeHtml(q.question)}
+          </h2>
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            ${q.options.map((opt, oIdx) => {
+              const selected = chosenText === opt;
+              return `
+                <button
+                  type="button"
+                  onclick="selectTestOption(${oIdx})"
+                  class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${
+                    selected
+                      ? "border-vedruna-lime bg-vedruna-lime/12 shadow-xs"
+                      : "border-vedruna-border bg-white hover:border-neutral-400"
+                  }"
+                >
+                  <span class="w-7 h-7 rounded-lg font-mono-code text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${
+                    selected ? "bg-vedruna-lime text-vedruna-ink" : "bg-neutral-100 text-neutral-600"
+                  }">
+                    ${letters[oIdx]}
+                  </span>
+                  <span class="text-sm sm:text-[15px] font-medium text-vedruna-ink leading-snug">
+                    ${escapeHtml(opt)}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const selectedSteps = st.answers[idx];
+        const allPlaced = selectedSteps.length === q.steps.length;
+
+        body.innerHTML = `
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-500">Ordena la secuencia lógica paso a paso:</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-vedruna-ink">${escapeHtml(q.title)}</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${q.shuffledIndices.map(stepIdx => {
+              const used = selectedSteps.includes(stepIdx);
+              return `
+                <button
+                  type="button"
+                  onclick="addOrderStep(${stepIdx})"
+                  ${used ? "disabled" : ""}
+                  class="text-left p-3.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition ${
+                    used
+                      ? "border-vedruna-border bg-neutral-100 text-neutral-400 cursor-not-allowed line-through"
+                      : "border-vedruna-border bg-white hover:border-vedruna-lime hover:bg-vedruna-lime/10 text-vedruna-ink"
+                  }"
+                >
+                  ${escapeHtml(q.steps[stepIdx])}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="rounded-xl p-4 border ${allPlaced ? "bg-vedruna-lime/10 border-vedruna-lime" : "bg-vedruna-bg border-vedruna-border"} space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-neutral-600">
+                Tu secuencia (${selectedSteps.length} / ${q.steps.length})
+              </span>
+              ${allPlaced ? '<span class="text-xs font-bold text-vedruna-olive">✓ Secuencia completa</span>' : '<span class="text-xs text-neutral-500">Pulsa los bloques superiores en orden</span>'}
+            </div>
+            <ol class="space-y-1.5 text-xs sm:text-sm">
+              ${selectedSteps.length === 0
+                ? '<li class="text-neutral-400 italic">Aún no has colocado ningún paso.</li>'
+                : selectedSteps.map((sIdx, pos) => `
+                  <li class="flex items-start gap-2.5 bg-white px-3 py-2 rounded-lg border border-vedruna-border">
+                    <span class="w-5 h-5 rounded-md bg-vedruna-dark text-vedruna-lime font-mono-code text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${pos + 1}</span>
+                    <span class="font-medium text-vedruna-ink">${escapeHtml(q.steps[sIdx])}</span>
+                  </li>
+                `).join("")
+              }
+            </ol>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="undoOrderStep()" ${selectedSteps.length === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-bold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+              ↶ Deshacer paso
+            </button>
+            <button type="button" onclick="resetOrderSteps()" ${selectedSteps.length === 0 ? "disabled" : ""} class="px-3.5 py-2 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-xs font-bold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+              ↺ Reiniciar orden
+            </button>
+          </div>
+        `;
+      }
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      const btnNext = document.getElementById("btn-next");
+      const isFinalStage = st.meta.mode === "final";
+
+      if (idx === total - 1) {
+        btnNext.textContent = isFinalStage ? "Entregar Examen Final →" : "Finalizar prueba →";
+        btnNext.onclick = openSubmitConfirmModal;
+      } else {
+        btnNext.textContent = "Siguiente →";
+        btnNext.onclick = goNextQuestion;
+      }
+
+      const btnFlag = document.getElementById("btn-flag");
+      if (isFlagged) {
+        btnFlag.textContent = "🚩 Quitar marca";
+        btnFlag.className = "px-4 py-2.5 rounded-xl border border-amber-400 bg-amber-100 text-amber-900 text-sm font-bold transition";
+      } else {
+        btnFlag.textContent = "🚩 Marcar para revisar";
+        btnFlag.className = "px-4 py-2.5 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-neutral-700 text-sm font-bold transition";
+      }
+
+      renderSidebarNav();
+    }
+
+    function renderSidebarNav() {
+      const st = sessionState.currentStage;
+      const total = st.questions.length;
+      let answeredCount = 0;
+      for (let i = 0; i < total; i++) {
+        if (isQuestionAnswered(i)) answeredCount++;
+      }
+      const flaggedCount = st.flagged.filter(Boolean).length;
+      const pct = Math.round((answeredCount / total) * 100);
+
+      document.getElementById("sidebar-answered-label").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("sidebar-progress-bar").style.width = `${pct}%`;
+      document.getElementById("stat-answered").textContent = answeredCount;
+      document.getElementById("stat-unanswered").textContent = total - answeredCount;
+      document.getElementById("stat-flagged").textContent = flaggedCount;
+
+      const grid = document.getElementById("question-nav-grid");
+      grid.innerHTML = st.questions.map((_, i) => {
+        const isCurrent = i === st.currentIdx;
+        const isAnswered = isQuestionAnswered(i);
+        const isFlagged = st.flagged[i];
+
+        let cls = "bg-neutral-100 text-neutral-700 border-neutral-300 hover:bg-neutral-200";
+        if (isCurrent) {
+          cls = "bg-vedruna-dark text-white border-vedruna-dark ring-2 ring-vedruna-lime";
+        } else if (isFlagged) {
+          cls = "bg-amber-400 text-vedruna-ink border-amber-500 font-extrabold";
+        } else if (isAnswered) {
+          cls = "bg-vedruna-lime text-vedruna-ink border-vedruna-limeHover font-extrabold";
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${i})"
+            class="h-9 rounded-lg border font-mono-code text-xs font-bold transition flex items-center justify-center ${cls}"
+          >
+            ${i + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectTestOption(optIdx) {
+      const st = sessionState.currentStage;
+      const q = st.questions[st.currentIdx];
+      st.answers[st.currentIdx] = q.options[optIdx];
+      renderCurrentQuestion();
+      persistSessionState();
+    }
+
+    function addOrderStep(stepIdx) {
+      const st = sessionState.currentStage;
+      const arr = st.answers[st.currentIdx];
+      if (!arr.includes(stepIdx)) {
+        arr.push(stepIdx);
+        renderCurrentQuestion();
+        persistSessionState();
+      }
+    }
+
+    function undoOrderStep() {
+      const arr = sessionState.currentStage.answers[sessionState.currentStage.currentIdx];
+      if (arr.length > 0) {
+        arr.pop();
+        renderCurrentQuestion();
+        persistSessionState();
+      }
+    }
+
+    function resetOrderSteps() {
+      sessionState.currentStage.answers[sessionState.currentStage.currentIdx] = [];
+      renderCurrentQuestion();
+      persistSessionState();
+    }
+
+    function toggleFlagCurrent() {
+      const st = sessionState.currentStage;
+      st.flagged[st.currentIdx] = !st.flagged[st.currentIdx];
+      renderCurrentQuestion();
+      persistSessionState();
+    }
+
+    function goPrevQuestion() {
+      const st = sessionState.currentStage;
+      if (st.currentIdx > 0) {
+        st.currentIdx -= 1;
+        renderCurrentQuestion();
+        persistSessionState();
+      }
+    }
+
+    function goNextQuestion() {
+      const st = sessionState.currentStage;
+      if (st.currentIdx < st.questions.length - 1) {
+        st.currentIdx += 1;
+        renderCurrentQuestion();
+        persistSessionState();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      sessionState.currentStage.currentIdx = idx;
+      renderCurrentQuestion();
+      persistSessionState();
+    }
+
+    function openSubmitConfirmModal() {
+      const st = sessionState.currentStage;
+      const isFinal = st.meta.mode === "final";
+      let unanswered = 0;
+      for (let i = 0; i < st.questions.length; i++) {
+        if (!isQuestionAnswered(i)) unanswered++;
+      }
+
+      document.getElementById("submit-confirm-title").textContent = isFinal
+        ? "¿Entregar el Examen Final Completo?"
+        : `¿Finalizar ${st.meta.title}?`;
+
+      const msgEl = document.getElementById("submit-confirm-msg");
+      if (unanswered > 0) {
+        msgEl.innerHTML = `Todavía te quedan <strong class="text-red-600">${unanswered} pregunta(s) sin responder</strong> en esta prueba. Una vez entregada pasarás a la siguiente sin volver atrás. ¿Deseas continuar?`;
+      } else {
+        msgEl.innerHTML = isFinal
+          ? `Has respondido todas las preguntas del Examen Final (<strong>${st.questions.length}/${st.questions.length}</strong>). Se calculará tu <strong>nota media de las 9 pruebas</strong> y se enviará al profesorado.`
+          : `Has respondido todas las preguntas de esta prueba (<strong>${st.questions.length}/${st.questions.length}</strong>). Pasarás directamente a la siguiente modalidad obligatoria.`;
+      }
+
+      document.getElementById("btn-confirm-stage-submit").textContent = isFinal
+        ? "Sí, entregar y calcular nota media →"
+        : "Sí, guardar prueba y seguir →";
+
+      openModal("modal-submit-confirm");
+    }
+
+    // =========================================================================
+    // 10. FINALIZACIÓN DE CADA FASE, TRANSICIÓN Y CÁLCULO DE LA MEDIA DE LAS 9
+    // =========================================================================
+    function isStageQuestionCorrect(st, idx) {
+      const q = st.questions[idx];
+      const ans = st.answers[idx];
+      if (q.type === "test") return ans === q.correctText;
+      return Array.isArray(ans) && ans.length === q.steps.length && ans.every((v, pos) => v === pos);
+    }
+
+    function finishCurrentStage(autoSubmitted) {
+      if (!sessionState || !sessionState.active || sessionState.inTransition) return;
+      clearInterval(timerInterval);
+      closeModal("modal-submit-confirm");
+
+      const st = sessionState.currentStage;
+      const total = st.questions.length;
+      let hits = 0;
+      const compHits = [0, 0, 0, 0];
+      const compTotals = [0, 0, 0, 0];
+
+      st.questions.forEach((q, idx) => {
+        compTotals[q.comp]++;
+        if (isStageQuestionCorrect(st, idx)) {
+          hits++;
+          compHits[q.comp]++;
+        }
+      });
+
+      const pct = Math.round((hits / total) * 100);
+      const nota = Number(((hits / total) * 10).toFixed(2));
+      const elapsedSeconds = Math.min(st.totalSeconds, Math.max(1, Math.round((Date.now() - st.startedAt) / 1000)));
+
+      const stageSummary = {
+        id: st.meta.id,
+        short: st.meta.short,
+        title: st.meta.title,
+        mode: st.meta.mode,
+        hits: hits,
+        total: total,
+        pct: pct,
+        nota: nota,
+        elapsedSeconds: elapsedSeconds,
+        tempo: formatMMSS(elapsedSeconds),
+        autoSubmitted: autoSubmitted,
+        compHits: compHits,
+        compTotals: compTotals,
+        questions: st.questions,
+        answers: st.answers
+      };
+
+      sessionState.completedStages[sessionState.currentStageIdx] = stageSummary;
+
+      if (sessionState.currentStageIdx < STAGES_CONFIG.length - 1) {
+        showStageTransition(stageSummary);
+      } else {
+        finishFullSession();
+      }
+    }
+
+    function showStageTransition(completedStage) {
+      sessionState.inTransition = true;
+      persistSessionState();
+
+      const totalStages = STAGES_CONFIG.length;
+      const nextIdx = sessionState.currentStageIdx + 1;
+      const nextMeta = STAGES_CONFIG[nextIdx];
+      const isUnlockingFinal = nextMeta.mode === "final";
+
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("screen-transition").classList.remove("hidden");
+
+      document.getElementById("trans-student-name").textContent = sessionState.studentName;
+      document.getElementById("trans-progress-subtitle").textContent = `Completadas ${nextIdx} de ${totalStages} pruebas obligatorias`;
+      document.getElementById("trans-exits-count").textContent = String(sessionState.exitsCount);
+
+      document.getElementById("trans-badge").textContent = completedStage.autoSubmitted
+        ? "⏱️ Tiempo agotado · Prueba registrada"
+        : "✓ Prueba registrada correctamente";
+      document.getElementById("trans-completed-title").textContent = completedStage.title;
+      document.getElementById("trans-completed-meta").textContent =
+        `${completedStage.hits} de ${completedStage.total} aciertos (${completedStage.pct}%) · Tiempo: ${completedStage.tempo}`;
+      document.getElementById("trans-stage-grade").textContent = completedStage.nota.toFixed(2);
+
+      const doneList = sessionState.completedStages.filter(Boolean);
+      const avgNow = (doneList.reduce((acc, s) => acc + s.nota, 0) / doneList.length).toFixed(2);
+      document.getElementById("trans-running-avg").textContent = `Media provisional: ${avgNow} / 10`;
+
+      document.getElementById("trans-stages-list").innerHTML = STAGES_CONFIG.map((st, idx) => {
+        const record = sessionState.completedStages[idx];
+        if (record) {
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-vedruna-lime/15 border border-vedruna-lime/50">
+              <span class="font-bold text-vedruna-ink truncate">✓ ${escapeHtml(st.short)}</span>
+              <span class="font-mono-code font-extrabold text-vedruna-olive shrink-0">${record.nota.toFixed(2)} / 10</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-neutral-100 border border-vedruna-border text-neutral-500 ${st.mode === "final" ? "sm:col-span-2" : ""}">
+            <span class="truncate">${st.mode === "final" ? "🔒" : "○"} ${escapeHtml(st.title)}</span>
+            <span class="font-mono-code text-[11px] shrink-0">Pendiente</span>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("trans-next-kicker").textContent = isUnlockingFinal
+        ? "🔓 ¡LAS 8 PRUEBAS PREVIAS COMPLETADAS! ÚLTIMA FASE DESBLOQUEADA"
+        : `SIGUIENTE PRUEBA OBLIGATORIA (${nextIdx + 1} DE ${totalStages})`;
+      document.getElementById("trans-next-title").textContent = nextMeta.title;
+      document.getElementById("trans-next-desc").textContent =
+        `${nextMeta.desc} (Tiempo disponible: ${getMinutesForStage(nextMeta)} minutos).`;
+
+      document.getElementById("btn-continue-next-stage").textContent = isUnlockingFinal
+        ? "Comenzar Examen Final Completo (DigComp) →"
+        : `Comenzar ${nextMeta.title} →`;
+    }
+
+    function finishFullSession() {
+      sessionState.active = false;
+      clearInterval(timerInterval);
+      clearSavedSessionState();
+      exitExamFullscreen();
+
+      const stages = sessionState.completedStages;
+      lastCompletedStages = stages;
+
+      const sumNotas = stages.reduce((acc, s) => acc + s.nota, 0);
+      const mediaFinal = Number((sumNotas / stages.length).toFixed(2));
+
+      const totalHits = stages.reduce((acc, s) => acc + s.hits, 0);
+      const totalQuestions = stages.reduce((acc, s) => acc + s.total, 0);
+      const mediaPct = Math.round((mediaFinal / 10) * 100);
+      const passed = mediaFinal >= 7.0;
+
+      const totalElapsedSec = stages.reduce((acc, s) => acc + s.elapsedSeconds, 0);
+      const totalTempoStr = formatMMSS(totalElapsedSec);
+
+      const compHits = [0, 0, 0, 0];
+      const compTotals = [0, 0, 0, 0];
+      stages.forEach(s => {
+        for (let c = 0; c < 4; c++) {
+          compHits[c] += s.compHits[c];
+          compTotals[c] += s.compTotals[c];
+        }
+      });
+      lastCompBreakdown = { hits: compHits, totals: compTotals };
+
+      const stagesDetailStr = stages.map(s => `${s.short.replace(/\s+/g, "")}:${s.nota.toFixed(1)}`).join(" | ");
+      const compDetailStr = [0, 1, 2, 3].map(c => `CD${c + 1}:${compHits[c]}/${compTotals[c]}`).join(" ");
+      const detalleCompleto = `Media 9 pruebas | ${stagesDetailStr} || ${compDetailStr}`;
+
+      lastResultPayload = {
+        nome: sessionState.studentName,
+        correo: sessionState.studentEmail,
+        exame: "Recorrido Completo (9 Pruebas + Examen Final)",
+        acertos: totalHits,
+        total: totalQuestions,
+        nota: mediaFinal,
+        tempo: totalTempoStr,
+        saidas: sessionState.exitsCount,
+        detalle: detalleCompleto
+      };
+
+      appendLocalHistory({
+        data: new Date().toLocaleString("es-ES"),
+        ...lastResultPayload
+      });
+
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("screen-transition").classList.add("hidden");
+      document.getElementById("screen-result").classList.remove("hidden");
+
+      document.getElementById("res-student-name").textContent = lastResultPayload.nome;
+      document.getElementById("res-student-email").textContent = lastResultPayload.correo;
+
+      const statusBadge = document.getElementById("res-status-badge");
+      const gradeBox = document.getElementById("res-grade-box");
+      if (passed) {
+        statusBadge.textContent = "✅ Superado (Media ≥ 7,00)";
+        statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-vedruna-lime/25 text-vedruna-olive";
+        gradeBox.className = "rounded-2xl px-7 py-5 text-center shrink-0 border bg-vedruna-lime/20 border-vedruna-lime text-vedruna-ink";
+      } else {
+        statusBadge.textContent = "❌ No superado (Media < 7,00)";
+        statusBadge.className = "text-xs font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-700";
+        gradeBox.className = "rounded-2xl px-7 py-5 text-center shrink-0 border bg-red-50 border-red-300 text-red-900";
+      }
+
+      document.getElementById("res-grade-value").textContent = mediaFinal.toFixed(2);
+      document.getElementById("res-hits").textContent = `${totalHits} / ${totalQuestions}`;
+      document.getElementById("res-pct").textContent = `${mediaPct}%`;
+      document.getElementById("res-time").textContent = totalTempoStr;
+      document.getElementById("res-exits").textContent = String(sessionState.exitsCount);
+
+      const tbody = document.getElementById("res-stages-tbody");
+      tbody.innerHTML = stages.map((s, i) => `
+        <tr class="border-t border-vedruna-border ${s.mode === "final" ? "bg-vedruna-lime/10 font-semibold" : "bg-white"}">
+          <td class="px-4 py-2.5 font-bold text-vedruna-ink">${i + 1}. ${escapeHtml(s.title)}</td>
+          <td class="px-4 py-2.5 font-mono-code text-center">${s.hits} / ${s.total}</td>
+          <td class="px-4 py-2.5 font-mono-code text-center">${s.pct}%</td>
+          <td class="px-4 py-2.5 font-mono-code text-center text-neutral-600">${s.tempo}</td>
+          <td class="px-4 py-2.5 font-mono-code font-extrabold text-right ${s.nota >= 7 ? "text-vedruna-olive" : "text-red-600"}">
+            ${s.nota.toFixed(2)}
+          </td>
+        </tr>
+      `).join("") + `
+        <tr class="border-t-2 border-vedruna-charcoal bg-vedruna-bg font-extrabold">
+          <td class="px-4 py-3 text-vedruna-ink">NOTA MEDIA GLOBAL (Suma / 9)</td>
+          <td class="px-4 py-3 font-mono-code text-center">${totalHits} / ${totalQuestions}</td>
+          <td class="px-4 py-3 font-mono-code text-center">${mediaPct}%</td>
+          <td class="px-4 py-3 font-mono-code text-center">${totalTempoStr}</td>
+          <td class="px-4 py-3 font-mono-code text-base text-right ${passed ? "text-vedruna-olive" : "text-red-600"}">
+            ${mediaFinal.toFixed(2)} / 10
+          </td>
+        </tr>
+      `;
+
+      document.getElementById("result-digcomp-bars").innerHTML = COMP_NAMES.map((c, idx) => {
+        const tot = compTotals[idx];
+        const hit = compHits[idx];
+        const cPct = tot > 0 ? Math.round((hit / tot) * 100) : 0;
+        const ok = cPct >= 70;
+        return `
+          <div class="bg-vedruna-bg rounded-xl p-3.5 border border-vedruna-border space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="font-bold text-vedruna-ink">${escapeHtml(c.title)}</span>
+              <span class="font-mono-code font-extrabold ${ok ? "text-vedruna-olive" : "text-red-600"}">
+                ${hit}/${tot} (${cPct}%) · ${ok ? "Superada" : "No superada"}
+              </span>
+            </div>
+            <div class="w-full h-2.5 bg-neutral-200 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300 ${ok ? "bg-vedruna-lime" : "bg-red-500"}" style="width: ${cPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const revDetails = document.getElementById("result-review-details");
+      const revHidden = document.getElementById("result-review-hidden-msg");
+      if (teacherConfig.showReview) {
+        revDetails.classList.remove("hidden");
+        revDetails.open = false;
+        revHidden.classList.add("hidden");
+        renderFullSessionReview(stages);
+      } else {
+        revDetails.classList.add("hidden");
+        revHidden.classList.remove("hidden");
+      }
+
+      sendLastResultToSheets();
+    }
+
+    function renderFullSessionReview(stages) {
+      const list = document.getElementById("result-review-list");
+      list.innerHTML = stages.map((s, sIdx) => `
+        <div class="space-y-2.5">
+          <div class="px-4 py-2 rounded-xl bg-vedruna-charcoal text-white flex items-center justify-between text-xs sm:text-sm font-bold">
+            <span>${sIdx + 1}. ${escapeHtml(s.title)}</span>
+            <span class="font-mono-code text-vedruna-lime">${s.hits}/${s.total} · Nota: ${s.nota.toFixed(2)}</span>
+          </div>
+          ${s.questions.map((q, idx) => {
+            const ans = s.answers[idx];
+            const ok = q.type === "test"
+              ? ans === q.correctText
+              : Array.isArray(ans) && ans.length === q.steps.length && ans.every((v, pos) => v === pos);
+            const compCode = COMP_NAMES[q.comp].code;
+
+            if (q.type === "test") {
+              return `
+                <article class="bg-white rounded-xl p-4 border ${ok ? "border-green-300" : "border-red-300"} space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase text-neutral-500">Pregunta ${idx + 1} · ${compCode}</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${ok ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}">
+                      ${ok ? "✓ Correcta" : (ans === null ? "— Sin responder" : "✗ Incorrecta")}
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-vedruna-ink">${escapeHtml(q.question)}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="p-2 rounded-lg ${ok ? "bg-green-50 border border-green-200 text-green-900" : "bg-red-50 border border-red-200 text-red-900"}">
+                      <strong>Tu respuesta:</strong> ${ans !== null ? escapeHtml(ans) : "Sin responder"}
+                    </div>
+                    <div class="p-2 rounded-lg bg-green-50 border border-green-200 text-green-900">
+                      <strong>Correcta:</strong> ${escapeHtml(q.correctText)}
+                    </div>
+                  </div>
+                </article>
+              `;
+            } else {
+              const userSeq = Array.isArray(ans) && ans.length > 0
+                ? ans.map((sIdx2, p) => `${p + 1}. ${q.steps[sIdx2]}`).join("\n")
+                : "Sin responder";
+              const correctSeq = q.steps.map((txt, p) => `${p + 1}. ${txt}`).join("\n");
+              return `
+                <article class="bg-white rounded-xl p-4 border ${ok ? "border-green-300" : "border-red-300"} space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase text-neutral-500">Pregunta ${idx + 1} · ${compCode} · Ordenar pasos</span>
+                    <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${ok ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}">
+                      ${ok ? "✓ Orden correcto" : "✗ Orden incorrecto"}
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-vedruna-ink">${escapeHtml(q.title)}</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <div class="p-2 rounded-lg whitespace-pre-line ${ok ? "bg-green-50 border border-green-200 text-green-900" : "bg-red-50 border border-red-200 text-red-900"}">
+                      <strong>Tu secuencia:</strong>\n${escapeHtml(userSeq)}
+                    </div>
+                    <div class="p-2 rounded-lg whitespace-pre-line bg-green-50 border border-green-200 text-green-900">
+                      <strong>Secuencia correcta:</strong>\n${escapeHtml(correctSeq)}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    async function sendLastResultToSheets() {
+      const box = document.getElementById("sheets-send-box");
+      const icon = document.getElementById("sheets-send-icon");
+      const title = document.getElementById("sheets-send-title");
+      const desc = document.getElementById("sheets-send-desc");
+
+      const url = (teacherConfig.sheetsUrl || "").trim();
+      if (!url) {
+        box.className = "rounded-xl p-4 border bg-amber-50 border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        icon.textContent = "⚠️";
+        title.textContent = "Google Sheets sin configurar";
+        desc.textContent = "Descarga tu justificante CSV o Diploma HTML.";
+        return;
+      }
+
+      box.className = "rounded-xl p-4 border bg-neutral-100 border-neutral-300 text-vedruna-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+      icon.textContent = "⏳";
+      title.textContent = "Enviando nota media a Google Sheets...";
+      desc.textContent = "Conectando con la hoja de cálculo del centro.";
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(lastResultPayload)
+        });
+        box.className = "rounded-xl p-4 border bg-vedruna-lime/15 border-vedruna-lime text-vedruna-ink flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        icon.textContent = "✅";
+        title.textContent = "Nota media enviada correctamente a Google Sheets.";
+        desc.textContent = `Registrado para ${lastResultPayload.correo} · Nota media (9 pruebas): ${lastResultPayload.nota.toFixed(2)}/10.`;
+      } catch (err) {
+        box.className = "rounded-xl p-4 border bg-red-50 border-red-300 text-red-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        icon.textContent = "❌";
+        title.textContent = "Error al conectar con Google Sheets";
+        desc.textContent = "Comprueba la conexión a internet y pulsa Reintentar envío, o descarga el justificante CSV.";
+      }
+    }
+
+    // =========================================================================
+    // 11. DESCARGAS: CSV Y DIPLOMA HTML
+    // =========================================================================
+    function buildCSV(records) {
+      const headers = ["Fecha", "Nombre", "Correo", "Examen", "Aciertos", "Total", "Nota Media", "Tiempo", "Salidas", "Detalle"];
+      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = records.map(r => [
+        r.data || new Date().toLocaleString("es-ES"),
+        r.nome, r.correo, r.exame, r.acertos, r.total, r.nota, r.tempo, r.saidas, r.detalle
+      ].map(esc).join(";"));
+      return "\uFEFF" + headers.map(esc).join(";") + "\n" + rows.join("\n");
+    }
+
+    function triggerDownload(content, mimeType, filename) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 400);
+    }
+
+    function downloadCurrentResultCSV() {
+      if (!lastResultPayload) return;
+      const safeName = lastResultPayload.nome.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      triggerDownload(
+        buildCSV([{ data: new Date().toLocaleString("es-ES"), ...lastResultPayload }]),
+        "text/csv;charset=utf-8;",
+        `justificante_competencia_digital_${safeName}.csv`
+      );
+    }
+
+    function downloadDiplomaHTML() {
+      if (!lastResultPayload || !lastCompletedStages || !lastCompBreakdown) return;
+      const r = lastResultPayload;
+      const passed = r.nota >= 7.0;
+      const dateStr = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+      const code = `VED-CD-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      const stagesRows = lastCompletedStages.map((s, i) => `
+        <tr>
+          <td><strong>${i + 1}. ${escapeHtml(s.title)}</strong></td>
+          <td>${s.hits} / ${s.total}</td>
+          <td>${s.pct}%</td>
+          <td style="font-weight:700; color:${s.nota >= 7 ? "#4f6d10" : "#b91c1c"};">${s.nota.toFixed(2)} / 10</td>
+        </tr>
+      `).join("");
+
+      const compRows = COMP_NAMES.map((c, idx) => {
+        const tot = lastCompBreakdown.totals[idx];
+        const hit = lastCompBreakdown.hits[idx];
+        const cPct = tot > 0 ? Math.round((hit / tot) * 100) : 0;
+        const ok = cPct >= 70;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.title)}</strong></td>
+            <td>${hit} / ${tot}</td>
+            <td><strong>${cPct}%</strong></td>
+            <td style="color:${ok ? "#4f6d10" : "#b91c1c"}; font-weight:700;">${ok ? "Superada" : "No superada"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Boletín y Diploma Competencia Digital · ${escapeHtml(r.nome)}</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 28px; background: #f6f7f5; color: #1e1f1d; }
+    .card { max-width: 820px; margin: 0 auto; background: #ffffff; border: 1px solid #e5e7eb; border-top: 8px solid #98c72a; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .banner { background: #3d3d3b; color: #ffffff; padding: 26px 34px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { width: 50px; height: 50px; border-radius: 50%; background: #252523; color: #98c72a; font-weight: 800; font-size: 25px; display: flex; align-items: center; justify-content: center; border: 2px solid #98c72a; }
+    .content { padding: 34px; text-align: center; }
+    .tag { color: #4f6d10; font-weight: 800; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 8px 0 6px; font-size: 25px; color: #1e1f1d; }
+    .student { font-size: 28px; font-weight: 800; margin: 14px auto 6px; padding-bottom: 6px; border-bottom: 2px solid #98c72a; display: inline-block; }
+    .email { font-family: monospace; color: #6b7280; font-size: 13px; margin-bottom: 16px; }
+    .pill { display: inline-block; padding: 8px 20px; border-radius: 999px; font-weight: 800; font-size: 15px; background: ${passed ? "#ecf7d4" : "#fee2e2"}; color: ${passed ? "#3f570d" : "#991b1b"}; border: 1px solid ${passed ? "#98c72a" : "#fca5a5"}; margin: 10px 0; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; text-align: center; }
+    .meta-box { background: #f6f7f5; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; }
+    .meta-box small { display: block; color: #6b7280; font-size: 11px; text-transform: uppercase; font-weight: 700; }
+    .meta-box strong { font-size: 16px; color: #1e1f1d; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: left; font-size: 12.5px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 11px; }
+    th { background: #3d3d3b; color: #ffffff; }
+    .footer { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; text-align: left; }
+    @media print { body { background: #fff; padding: 0; } .card { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="banner">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="logo">V</div>
+        <div>
+          <div style="font-weight:800; font-size:15px; letter-spacing:0.6px;">VEDRUNA EDUCACIÓN</div>
+          <div style="font-size:12px; color:#d1d5db;">María Inmaculada Vigo · Competencia Digital</div>
+        </div>
+      </div>
+      <div style="text-align:right; font-family:monospace; font-size:12px; color:#98c72a;">${code}</div>
+    </div>
+    <div class="content">
+      <div class="tag">Marco Europeo de Competencia Digital (DigComp)</div>
+      <h1>${passed ? "Certificado de Recorrido Completo Superado" : "Boletín de Evaluación de Competencia Digital"}</h1>
+      <div class="student">${escapeHtml(r.nome)}</div>
+      <div class="email">${escapeHtml(r.correo)}</div>
+      <p style="font-size:13.5px; color:#374151; max-width:620px; margin:0 auto;">
+        Ha completado las 9 modalidades de evaluación finalizando con el Examen Final DigComp el ${dateStr}.
+      </p>
+      <div class="pill">Nota Media Final: ${r.nota.toFixed(2)} / 10 (${r.acertos} de ${r.total} aciertos)</div>
+
+      <div class="meta">
+        <div class="meta-box"><small>Dictamen Final</small><strong>${passed ? "APROBADO" : "NO SUPERADO"}</strong></div>
+        <div class="meta-box"><small>Tiempo Total Sesión</small><strong>${escapeHtml(r.tempo)}</strong></div>
+        <div class="meta-box"><small>Salidas de pantalla</small><strong>${r.saidas}</strong></div>
+      </div>
+
+      <h3 style="text-align:left; font-size:14px; margin:22px 0 6px;">Notas de las 9 Pruebas Obligatorias (Media sobre 10)</h3>
+      <table>
+        <thead><tr><th>Modalidad</th><th>Aciertos</th><th>Porcentaje</th><th>Nota</th></tr></thead>
+        <tbody>${stagesRows}</tbody>
+      </table>
+
+      <h3 style="text-align:left; font-size:14px; margin:22px 0 6px;">Desglose Global por Áreas Competenciales</h3>
+      <table>
+        <thead><tr><th>Competencia</th><th>Aciertos</th><th>Porcentaje</th><th>Estado</th></tr></thead>
+        <tbody>${compRows}</tbody>
+      </table>
+
+      <div class="footer">
+        <div><strong>Fundación Vedruna Educación</strong><br />María Inmaculada Vigo</div>
+        <div style="text-align:right;"><strong>Emitido el ${dateStr}</strong><br />Referencia: ${code}</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      const safeName = r.nome.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+      triggerDownload(htmlDoc, "text/html;charset=utf-8;", `Boletin_Competencia_Digital_${safeName}.html`);
+      showToast("Boletín / Diploma descargado en formato HTML");
+    }
+
+    function resetToLogin() {
+      sessionState = null;
+      clearInterval(timerInterval);
+      clearSavedSessionState();
+      exitExamFullscreen();
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("screen-transition").classList.add("hidden");
+      document.getElementById("screen-result").classList.add("hidden");
+      document.getElementById("screen-login").classList.remove("hidden");
+      document.getElementById("student-name").value = "";
+      document.getElementById("student-email").value = "";
+      refreshLoginUI();
+    }
+
+    // =========================================================================
+    // 12. PANEL DE CONFIGURACIÓN PROFESORADO
+    // =========================================================================
+    function openTeacherAuthModal() {
+      document.getElementById("teacher-pass-input").value = "";
+      document.getElementById("teacher-pass-error").classList.add("hidden");
+      openModal("modal-teacher-auth");
+      setTimeout(() => document.getElementById("teacher-pass-input").focus(), 80);
+    }
+
+    function validateTeacherPass() {
+      const val = document.getElementById("teacher-pass-input").value.trim().toUpperCase();
+      if (val === TEACHER_PASS) {
+        closeModal("modal-teacher-auth");
+        openTeacherConfigModal();
+      } else {
+        document.getElementById("teacher-pass-error").classList.remove("hidden");
+      }
+    }
+
+    function openTeacherConfigModal() {
+      document.getElementById("cfg-sheets-url").value = teacherConfig.sheetsUrl || "";
+      document.getElementById("cfg-tool-mins").value = teacherConfig.toolMinutes;
+      document.getElementById("cfg-part-mins").value = teacherConfig.partMinutes;
+      document.getElementById("cfg-final-mins").value = teacherConfig.finalMinutes;
+      document.getElementById("cfg-show-review").checked = teacherConfig.showReview;
+      document.getElementById("cfg-test-feedback").classList.add("hidden");
+      document.getElementById("apps-script-code-block").textContent = APPS_SCRIPT_SNIPPET;
+      renderTeacherHistoryTable();
+      openModal("modal-teacher-config");
+    }
+
+    function saveTeacherSettings() {
+      teacherConfig = {
+        sheetsUrl: document.getElementById("cfg-sheets-url").value.trim() || DEFAULT_APPS_SCRIPT_URL,
+        toolMinutes: Math.max(1, Number(document.getElementById("cfg-tool-mins").value) || 8),
+        partMinutes: Math.max(1, Number(document.getElementById("cfg-part-mins").value) || 15),
+        finalMinutes: Math.max(1, Number(document.getElementById("cfg-final-mins").value) || 25),
+        showReview: document.getElementById("cfg-show-review").checked
+      };
+      try {
+        localStorage.setItem(CFG_STORAGE_KEY, JSON.stringify(teacherConfig));
+      } catch (e) {}
+      refreshLoginUI();
+      showToast("Configuración guardada correctamente");
+    }
+
+    async function testSheetsConnection() {
+      saveTeacherSettings();
+      const fb = document.getElementById("cfg-test-feedback");
+      const url = teacherConfig.sheetsUrl;
+      fb.classList.remove("hidden", "text-red-600", "text-vedruna-olive", "text-neutral-600");
+
+      fb.textContent = "Enviando fila de prueba a tu Google Sheet...";
+      fb.classList.add("text-neutral-600");
+
+      const testPayload = {
+        nome: "PRUEBA PROFESORADO",
+        correo: "prueba@a.vedrunavigo.es",
+        exame: "Prueba conexión Recorrido 9 Pruebas",
+        acertos: 125,
+        total: 125,
+        nota: 10,
+        tempo: "00:25",
+        saidas: 0,
+        detalle: "Media 9 pruebas | 1·Docs:10.0 | 2·Sheets:10.0 | 3·Canva:10.0 | 4·Sites:10.0 | 5·Gmail:10.0 | 6·Calendar:10.0 | 7·SoloTest:10.0 | 8·Ordenación:10.0 | 9·ExamenFinal:10.0"
+      };
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(testPayload)
+        });
+        fb.classList.remove("text-neutral-600");
+        fb.classList.add("text-vedruna-olive");
+        fb.textContent = "✅ Petición enviada. Revisa tu Hoja de Cálculo para comprobar la fila 'PRUEBA PROFESORADO'.";
+      } catch (e) {
+        fb.classList.remove("text-neutral-600");
+        fb.classList.add("text-red-600");
+        fb.textContent = "❌ Error de red al enviar la prueba. Revisa la conexión a internet.";
+      }
+    }
+
+    function copyAppsScriptCode(btn) {
+      const ta = document.createElement("textarea");
+      ta.value = APPS_SCRIPT_SNIPPET;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        const orig = btn.textContent;
+        btn.textContent = "✓ Copiado";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+        showToast("Código de Apps Script copiado");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function renderTeacherHistoryTable() {
+      const wrap = document.getElementById("teacher-history-table-wrap");
+      const history = getLocalHistory();
+      if (history.length === 0) {
+        wrap.innerHTML = `<div class="p-4 text-xs text-neutral-500 text-center">Aún no hay sesiones guardadas en este navegador.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table class="w-full text-xs text-left border-collapse">
+          <thead class="bg-vedruna-charcoal text-white">
+            <tr>
+              <th class="px-3 py-2">Fecha</th>
+              <th class="px-3 py-2">Alumno/a</th>
+              <th class="px-3 py-2">Desglose</th>
+              <th class="px-3 py-2 text-right">Media</th>
+              <th class="px-3 py-2 text-right">Salidas</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${history.slice(0, 30).map(r => `
+              <tr class="border-t border-vedruna-border hover:bg-neutral-50">
+                <td class="px-3 py-2 font-mono-code text-[11px] text-neutral-500 whitespace-nowrap">${escapeHtml(r.data || "")}</td>
+                <td class="px-3 py-2">
+                  <div class="font-bold text-vedruna-ink">${escapeHtml(r.nome)}</div>
+                  <div class="font-mono-code text-[10px] text-neutral-500">${escapeHtml(r.correo)}</div>
+                </td>
+                <td class="px-3 py-2 font-mono-code text-[10px] text-neutral-600">${escapeHtml(r.detalle || "")}</td>
+                <td class="px-3 py-2 font-mono-code font-extrabold text-right ${Number(r.nota) >= 7 ? "text-vedruna-olive" : "text-red-600"}">${Number(r.nota).toFixed(2)}</td>
+                <td class="px-3 py-2 font-mono-code text-right">${r.saidas}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function exportHistoryCSV() {
+      const history = getLocalHistory();
+      if (history.length === 0) {
+        showToast("No hay registros locales para exportar");
+        return;
+      }
+      triggerDownload(buildCSV(history), "text/csv;charset=utf-8;", "historial_9pruebas_competencia_digital.csv");
+    }
+
+    function clearLocalHistory() {
+      localStorage.removeItem(HISTORY_STORAGE_KEY);
+      renderTeacherHistoryTable();
+      showToast("Historial local borrado");
+    }
+
+    // =========================================================================
+    // 13. INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadTeacherConfig();
+    });
+  </script>
+</body>
+</html>
