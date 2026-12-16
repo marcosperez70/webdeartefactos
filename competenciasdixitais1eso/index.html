@@ -70,7 +70,7 @@
 <body class="min-h-screen bg-vedruna-bg text-vedruna-ink antialiased selection:bg-vedruna-lime/30">
 
   <!-- ========================================================================
-       PANTALLA 1: IDENTIFICACIÓN E INICIO DEL ITINERARIO COMPLETO
+       PANTALLA 1: IDENTIFICACIÓN E INICIO DE LAS 9 OPCIONES OBLIGATORIAS
        ======================================================================== -->
   <section id="screen-login" class="min-h-screen flex flex-col">
     <header class="bg-white border-b border-vedruna-border sticky top-0 z-30">
@@ -100,13 +100,13 @@
     <div class="bg-vedruna-charcoal text-white">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 text-center space-y-2">
         <div class="text-xs font-bold tracking-[0.16em] uppercase text-vedruna-lime">
-          EVALUACIÓN INTEGRAL DIGCOMP · SESIÓN CONTINUA
+          EVALUACIÓN INTEGRAL DIGCOMP · SESIÓN CONTINUA (9 PRUEBAS)
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-          Competencia Digital · <span class="text-vedruna-lime">Itinerario Completo</span>
+          Competencia Digital · <span class="text-vedruna-lime">Recorrido Completo</span>
         </h1>
         <p class="text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto">
-          Completarás los <strong>6 módulos de herramientas</strong> y, al superarlos, se desbloqueará el <strong>Examen Final DigComp</strong> en la misma sesión. Tu calificación final será la <strong>media aritmética de las 7 pruebas</strong>.
+          Realizarás obligatoriamente <strong>todas las modalidades</strong> en orden (6 herramientas + Solo Test + Solo Ordenación) finalizando con el <strong>Examen Final Completo DigComp</strong>. La nota final será la <strong>media de las 9 pruebas</strong>.
         </p>
       </div>
     </div>
@@ -116,7 +116,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-vedruna-border pb-4">
           <div>
             <h2 class="text-xl font-extrabold text-vedruna-ink">Identificación del alumno/a</h2>
-            <p class="text-xs text-neutral-500 mt-0.5">Completa tus datos oficiales para comenzar la evaluación continua.</p>
+            <p class="text-xs text-neutral-500 mt-0.5">Completa tus datos oficiales para comenzar la sesión completa.</p>
           </div>
           <span id="sheets-status-pill" class="text-[11px] font-bold px-3 py-1 rounded-full"></span>
         </div>
@@ -134,212 +134,3 @@
                 placeholder="Ej.: Lucía Rodríguez Pérez"
                 oninput="clearFieldError('name')"
                 class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-vedruna-lime focus:border-vedruna-lime transition"
-              />
-              <p id="error-name" class="hidden text-xs font-semibold text-red-600 mt-1.5"></p>
-            </div>
-
-            <div>
-              <label for="student-email" class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5">
-                Correo institucional (@a.vedrunavigo.es) *
-              </label>
-              <input
-                id="student-email"
-                type="email"
-                autocomplete="email"
-                placeholder="nombre.apellido@a.vedrunavigo.es"
-                oninput="clearFieldError('email')"
-                class="w-full px-4 py-3 rounded-xl border border-neutral-300 text-sm font-mono-code bg-white focus:outline-none focus:ring-2 focus:ring-vedruna-lime focus:border-vedruna-lime transition"
-              />
-              <p id="error-email" class="hidden text-xs font-semibold text-red-600 mt-1.5"></p>
-            </div>
-          </div>
-
-          <!-- Esquema visual de las 7 fases obligatorias -->
-          <div class="bg-vedruna-bg rounded-xl p-4 sm:p-5 border border-vedruna-border space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-vedruna-ink">
-                Estructura obligatoria de la sesión (7 pruebas · Media sobre 10)
-              </span>
-              <span id="login-total-time-badge" class="font-mono-code text-xs font-bold text-vedruna-olive bg-vedruna-lime/20 px-2.5 py-1 rounded-lg"></span>
-            </div>
-            <div id="login-stages-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
-          </div>
-
-          <!-- Aviso de pantalla completa -->
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
-            <span class="text-lg leading-none mt-0.5">⚠️</span>
-            <p class="text-xs sm:text-sm text-amber-900 leading-relaxed">
-              <strong>Importante:</strong> Toda la evaluación se realiza en <strong>una única sesión en pantalla completa</strong>. No podrás acceder al <strong>Examen Final</strong> hasta completar los 6 módulos previos. Los cambios de pestaña o salidas de pantalla completa quedarán registrados. Se aprueba con una <strong>media final igual o superior a 7,00 (70%)</strong>.
-            </p>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2"
-          >
-            <span>Comenzar Módulo 1 en Pantalla Completa →</span>
-          </button>
-        </form>
-      </div>
-    </main>
-
-    <footer class="py-4 text-center text-xs text-neutral-500">
-      Fundación Vedruna Educación · María Inmaculada Vigo · Marco Europeo DigComp
-    </footer>
-  </section>
-
-  <!-- ========================================================================
-       PANTALLA 2: REALIZACIÓN DE CADA MÓDULO / EXAMEN FINAL (100vh)
-       ======================================================================== -->
-  <section id="screen-exam" class="hidden h-screen flex flex-col overflow-hidden bg-vedruna-bg">
-    <!-- Barra superior fija en gris carbón -->
-    <header class="bg-vedruna-charcoal text-white shrink-0 border-b border-neutral-700 z-20">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <!-- Alumno y fase actual -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-full bg-vedruna-dark border border-neutral-600 flex items-center justify-center shrink-0">
-            <span class="text-vedruna-lime font-extrabold text-base">V</span>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span id="exam-header-student" class="font-bold text-xs sm:text-sm truncate"></span>
-              <span class="hidden md:inline text-neutral-400 text-xs">·</span>
-              <span id="exam-header-email" class="hidden md:inline font-mono-code text-xs text-neutral-300 truncate"></span>
-            </div>
-            <div id="exam-header-title" class="text-[11px] sm:text-xs text-vedruna-lime font-semibold truncate"></div>
-          </div>
-        </div>
-
-        <!-- Controles derechos: Salidas + Reloj de fase + Entregar fase -->
-        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
-          <div title="Cambios de pestaña o salidas de pantalla completa registradas" class="px-2.5 py-1.5 rounded-lg bg-vedruna-charcoalLight border border-neutral-600 text-[11px] sm:text-xs font-semibold text-neutral-200 flex items-center gap-1.5">
-            <span>👁️</span>
-            <span class="hidden sm:inline">Salidas:</span>
-            <span id="exam-exits-count" class="font-mono-code font-bold text-white">0</span>
-          </div>
-
-          <div id="exam-timer-box" class="px-3.5 py-1.5 rounded-xl bg-vedruna-dark border border-neutral-600 font-mono-code font-bold text-lg sm:text-2xl tracking-wider text-vedruna-lime">
-            00:00
-          </div>
-
-          <button id="btn-header-submit" onclick="openSubmitConfirmModal()" class="bg-vedruna-lime hover:bg-vedruna-limeHover text-vedruna-ink font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl transition shrink-0">
-            Finalizar módulo
-          </button>
-        </div>
-      </div>
-
-      <!-- Barra de progreso de las 7 fases de la sesión -->
-      <div class="bg-vedruna-dark border-t border-neutral-700 px-3 sm:px-6 py-2">
-        <div id="stages-stepper" class="max-w-7xl mx-auto flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
-      </div>
-
-      <!-- Banner si sale de pantalla completa -->
-      <div id="fullscreen-warning-banner" class="hidden bg-amber-400 text-vedruna-ink px-4 py-2 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-center gap-3 border-t border-amber-500">
-        <span>⚠️ Has salido del modo pantalla completa. Esta salida ha quedado registrada en tu sesión.</span>
-        <button onclick="requestExamFullscreen()" class="px-3 py-1 rounded-lg bg-vedruna-dark text-white text-xs font-bold hover:bg-black transition">
-          Volver a pantalla completa
-        </button>
-      </div>
-    </header>
-
-    <!-- Cuerpo principal responsive en 2 columnas -->
-    <div class="flex-1 overflow-y-auto">
-      <div class="max-w-7xl mx-auto h-full px-3 sm:px-6 py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Área central: pregunta actual -->
-        <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
-          <div class="vedruna-card p-5 sm:p-7 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-vedruna-dark text-white font-mono-code text-xs font-bold">
-                  Pregunta 1 / 10
-                </span>
-                <span id="q-comp-badge" class="px-3 py-1 rounded-lg bg-vedruna-lime/20 text-vedruna-olive text-xs font-bold">
-                  CD2
-                </span>
-                <span id="q-type-badge" class="px-2.5 py-1 rounded-lg bg-neutral-100 border border-vedruna-border text-neutral-600 text-xs font-semibold">
-                  Opción múltiple
-                </span>
-              </div>
-              <span id="q-flag-indicator" class="hidden text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg">
-                🚩 Marcada para revisar
-              </span>
-            </div>
-
-            <div id="q-body-container" class="space-y-4"></div>
-
-            <div class="pt-4 border-t border-vedruna-border flex flex-wrap items-center justify-between gap-3">
-              <button id="btn-prev" onclick="goPrevQuestion()" class="px-4 py-2.5 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-100 text-sm font-bold text-neutral-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
-                ← Anterior
-              </button>
-
-              <button id="btn-flag" onclick="toggleFlagCurrent()" class="px-4 py-2.5 rounded-xl border text-sm font-bold transition">
-                🚩 Marcar para revisar
-              </button>
-
-              <button id="btn-next" onclick="goNextQuestion()" class="px-5 py-2.5 rounded-xl bg-vedruna-dark hover:bg-black text-white text-sm font-bold transition">
-                Siguiente →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel lateral derecho -->
-        <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
-          <div class="vedruna-card p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 id="sidebar-stage-title" class="text-xs font-extrabold text-vedruna-ink uppercase tracking-wider">Mapa del módulo</h3>
-              <span id="sidebar-answered-label" class="font-mono-code text-xs font-bold text-vedruna-olive">
-                0 / 10
-              </span>
-            </div>
-
-            <div class="w-full h-2.5 bg-neutral-200 rounded-full overflow-hidden">
-              <div id="sidebar-progress-bar" class="h-full bg-vedruna-lime rounded-full transition-all duration-200" style="width: 0%;"></div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 text-center">
-              <div class="bg-vedruna-bg rounded-xl p-2 border border-vedruna-border">
-                <div id="stat-answered" class="font-mono-code text-base font-extrabold text-vedruna-olive">0</div>
-                <div class="text-[10px] font-semibold text-neutral-500">Respondidas</div>
-              </div>
-              <div class="bg-vedruna-bg rounded-xl p-2 border border-vedruna-border">
-                <div id="stat-unanswered" class="font-mono-code text-base font-extrabold text-neutral-700">0</div>
-                <div class="text-[10px] font-semibold text-neutral-500">Pendientes</div>
-              </div>
-              <div class="bg-vedruna-bg rounded-xl p-2 border border-vedruna-border">
-                <div id="stat-flagged" class="font-mono-code text-base font-extrabold text-amber-600">0</div>
-                <div class="text-[10px] font-semibold text-neutral-500">Revisar</div>
-              </div>
-            </div>
-
-            <div id="question-nav-grid" class="grid grid-cols-5 gap-2 pt-1"></div>
-
-            <div class="pt-3 border-t border-vedruna-border grid grid-cols-2 gap-y-1.5 text-[11px] text-neutral-600">
-              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-vedruna-dark inline-block"></span> Actual</div>
-              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-vedruna-lime inline-block"></span> Respondida</div>
-              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Revisar</div>
-              <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-neutral-200 border border-neutral-300 inline-block"></span> Pendiente</div>
-            </div>
-          </div>
-
-          <!-- Resumen acumulado de módulos ya completados -->
-          <div class="vedruna-card p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-vedruna-ink">Progreso de sesión</span>
-              <span id="sidebar-media-parcial" class="font-mono-code text-xs font-bold text-vedruna-olive">Media: —</span>
-            </div>
-            <div id="sidebar-completed-stages" class="space-y-1.5 text-xs"></div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       PANTALLA INTERMEDIA: TRANSICIÓN ENTRE MÓDULOS Y DESBLOQUEO EXAMEN FINAL
-       ======================================================================== -->
-  <section id="screen-transition" class="hidden min-h-screen flex flex-col bg-vedruna-bg">
-    <header class="bg-vedruna-charcoal text-white border-b border-neutral-700">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-vedruna-dark border
